@@ -1,0 +1,287 @@
+[
+ {
+  "id": "deposits",
+  "title": "Вклады и накопительные счета",
+  "premises": 5,
+  "mentions": 238,
+  "competitors": 6,
+  "counts": {
+   "confirmed": 2,
+   "question": 1,
+   "diverges": 1,
+   "nodata": 1
+  },
+  "zones": {
+   "change": 2,
+   "out": 6,
+   "check": 1,
+   "keep": 2
+  }
+ },
+ {
+  "id": "mortgage",
+  "title": "Ипотека",
+  "premises": 6,
+  "mentions": 140,
+  "competitors": 6,
+  "counts": {
+   "confirmed": 2,
+   "question": 0,
+   "diverges": 0,
+   "nodata": 4
+  },
+  "zones": {
+   "change": 0,
+   "out": 6,
+   "check": 4,
+   "keep": 2
+  }
+ },
+ {
+  "id": "okko",
+  "title": "ОККО",
+  "premises": 4,
+  "mentions": 40,
+  "competitors": 5,
+  "counts": {
+   "confirmed": 2,
+   "question": 1,
+   "diverges": 0,
+   "nodata": 1
+  },
+  "zones": {
+   "change": 1,
+   "out": 5,
+   "check": 1,
+   "keep": 2
+  }
+ },
+ {
+  "id": "sberpay",
+  "title": "SberPay",
+  "premises": 5,
+  "mentions": 65,
+  "competitors": 5,
+  "counts": {
+   "confirmed": 2,
+   "question": 1,
+   "diverges": 0,
+   "nodata": 2
+  },
+  "zones": {
+   "change": 1,
+   "out": 6,
+   "check": 2,
+   "keep": 2
+  }
+ },
+ {
+  "id": "sberhealth",
+  "title": "СберЗдоровье",
+  "premises": 5,
+  "mentions": 39,
+  "competitors": 4,
+  "counts": {
+   "confirmed": 2,
+   "question": 0,
+   "diverges": 0,
+   "nodata": 3
+  },
+  "zones": {
+   "change": 0,
+   "out": 3,
+   "check": 3,
+   "keep": 2
+  }
+ },
+ {
+  "id": "sberprime",
+  "title": "СберПрайм",
+  "premises": 5,
+  "mentions": 35,
+  "competitors": 4,
+  "counts": {
+   "confirmed": 3,
+   "question": 0,
+   "diverges": 0,
+   "nodata": 2
+  },
+  "zones": {
+   "change": 0,
+   "out": 2,
+   "check": 2,
+   "keep": 3
+  }
+ },
+ {
+  "id": "debitcards",
+  "title": "Дебетовые карты",
+  "premises": 5,
+  "mentions": 130,
+  "competitors": 5,
+  "counts": {
+   "confirmed": 2,
+   "question": 1,
+   "diverges": 1,
+   "nodata": 1
+  },
+  "zones": {
+   "change": 2,
+   "out": 6,
+   "check": 1,
+   "keep": 2
+  }
+ },
+ {
+  "id": "creditcards",
+  "title": "Кредитные карты",
+  "premises": 5,
+  "mentions": 140,
+  "competitors": 4,
+  "counts": {
+   "confirmed": 2,
+   "question": 2,
+   "diverges": 0,
+   "nodata": 1
+  },
+  "zones": {
+   "change": 2,
+   "out": 6,
+   "check": 1,
+   "keep": 2
+  }
+ },
+ {
+  "id": "credit",
+  "title": "Потреб кредитование",
+  "premises": 4,
+  "mentions": 137,
+  "competitors": 6,
+  "counts": {
+   "confirmed": 1,
+   "question": 0,
+   "diverges": 1,
+   "nodata": 2
+  },
+  "zones": {
+   "change": 1,
+   "out": 6,
+   "check": 2,
+   "keep": 1
+  }
+ },
+ {
+  "id": "brokerage",
+  "title": "Брокеридж",
+  "premises": 6,
+  "mentions": 35,
+  "competitors": 6,
+  "counts": {
+   "confirmed": 0,
+   "question": 0,
+   "diverges": 2,
+   "nodata": 4
+  },
+  "zones": {
+   "change": 2,
+   "out": 4,
+   "check": 4,
+   "keep": 0
+  }
+ },
+ {
+  "id": "invest",
+  "title": "Инвестиции",
+  "premises": 5,
+  "mentions": 35,
+  "competitors": 6,
+  "counts": {
+   "confirmed": 0,
+   "question": 0,
+   "diverges": 1,
+   "nodata": 4
+  },
+  "zones": {
+   "change": 1,
+   "out": 3,
+   "check": 4,
+   "keep": 0
+  }
+ },
+ {
+  "id": "pfm",
+  "title": "PFM",
+  "premises": 6,
+  "mentions": 29,
+  "competitors": 5,
+  "counts": {
+   "confirmed": 1,
+   "question": 0,
+   "diverges": 1,
+   "nodata": 4
+  },
+  "zones": {
+   "change": 1,
+   "out": 3,
+   "check": 4,
+   "keep": 1
+  }
+ },
+ {
+  "id": "salutetv",
+  "title": "Salute TV и TV приставка",
+  "premises": 4,
+  "mentions": 36,
+  "competitors": 3,
+  "counts": {
+   "confirmed": 0,
+   "question": 1,
+   "diverges": 0,
+   "nodata": 3
+  },
+  "zones": {
+   "change": 1,
+   "out": 4,
+   "check": 3,
+   "keep": 0
+  }
+ },
+ {
+  "id": "salute",
+  "title": "ИИ-помощник на умных устройствах",
+  "premises": 4,
+  "mentions": 39,
+  "competitors": 4,
+  "counts": {
+   "confirmed": 0,
+   "question": 1,
+   "diverges": 0,
+   "nodata": 3
+  },
+  "zones": {
+   "change": 1,
+   "out": 3,
+   "check": 3,
+   "keep": 0
+  }
+ },
+ {
+  "id": "school21",
+  "title": "Школа 21",
+  "premises": 4,
+  "mentions": 40,
+  "competitors": 5,
+  "counts": {
+   "confirmed": 2,
+   "question": 0,
+   "diverges": 0,
+   "nodata": 2
+  },
+  "zones": {
+   "change": 0,
+   "out": 5,
+   "check": 2,
+   "keep": 2
+  }
+ }
+]

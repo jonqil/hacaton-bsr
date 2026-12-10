@@ -1,0 +1,832 @@
+/* Единая версия. Каркас и роли цвета — от «Пульта»: скруглённые панели с промежутками, волосяные линии
+   вместо теней, сжатый жирный заголовок, цвет порциями. Гамма — светлая и приглушённая («пыльные» тона):
+   голубой — держится, янтарный — под вопросом, розовый — расходится, фиолетовый — конкурент,
+   лайм — выбранное и дословное. Цвет идёт заливкой под тёмным текстом; цветного текста нет. */
+
+:root {
+  --canvas: #efeeea;
+  --panel: #fbfbf9;
+  --stage: #ffffff;
+  --ink: #171512;
+  --body: #46433e;
+  --fine: #6a665f;
+  --line: #dcd9d2;
+  --line-soft: #e9e7e1;
+  --blue: #8db4c7;
+  --blue-wash: #dbe7ee;
+  --amber: #e0b27a;
+  --amber-wash: #f5e3cc;
+  --rose: #d391a8;
+  --rose-wash: #f1d9e1;
+  --violet: #ab9bd1;
+  --lime: #cdd98a;
+  --lime-wash: #eef2d3;
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden; background: var(--canvas); color: var(--ink); font: 400 15px/1.5 var(--font); font-variant-numeric: tabular-nums; }
+main { flex: 1; min-height: 0; overflow: hidden; outline: none; padding: 0 12px 12px; display: flex; flex-direction: column; }
+h1, h2, h3, p, ol, ul { margin: 0; font-weight: 400; }
+ol, ul { padding: 0; list-style: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+a { color: inherit; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+mark { background: var(--lime-wash); color: inherit; padding: 1px 3px; border-radius: 4px; }
+
+/* Верхняя полоса */
+.bar { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; }
+.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 16px; letter-spacing: -0.03em; white-space: nowrap; }
+.bar-title { position: absolute; left: 50%; transform: translateX(-50%); max-width: 40%; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-acts { margin-left: auto; display: flex; gap: 6px; }
+.bar-acts button, .sheet-foot button { height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--ink); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background 0.2s; }
+.bar-acts button:hover { background: var(--line-soft); }
+button.primary { background: var(--ink); color: var(--panel); }
+.bar-acts button.primary:hover, .sheet-foot button.primary:hover { background: #2e2b26; }
+
+/* Начало: одно поле и готовые разборы */
+.start { margin: auto; width: min(720px, 100%); display: grid; gap: 20px; padding: 24px 0 40px; }
+.start h1 { font-size: clamp(30px, 4.6vw, 48px); line-height: 1; font-weight: 700; letter-spacing: -0.045em; text-align: center; text-wrap: balance; }
+.composer { background: var(--stage); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+.composer:focus-within { border-color: var(--ink); }
+.composer textarea { display: block; width: 100%; min-height: 116px; padding: 18px 20px 8px; border: 0; background: none; resize: vertical; outline: none; font-size: 16px; line-height: 1.5; }
+.composer textarea::placeholder { color: var(--fine); }
+.composer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px 12px 14px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); font-size: 13px; font-weight: 500; white-space: nowrap; }
+.attach { position: relative; cursor: pointer; }
+.attach input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.attach:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
+.attach:hover, .toggle:hover { background: var(--line-soft); }
+.file { padding-left: 3px; max-width: 100%; }
+.file .role { height: 24px; padding: 0 8px; border-radius: 6px; background: var(--lime-wash); font-weight: 600; }
+.file .fname { max-width: 150px; overflow: hidden; text-overflow: ellipsis; color: var(--body); }
+.file .x { width: 20px; text-align: center; font-size: 16px; line-height: 1; color: var(--body); }
+.toggle::before { content: ""; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ink); }
+.toggle[aria-pressed="true"] { border-color: var(--ink); }
+.toggle[aria-pressed="true"]::before { background: var(--lime); }
+.engine { margin-left: auto; width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--fine); }
+.engine.ok { background: var(--lime); border-color: var(--ink); }
+.go { height: 40px; padding: 0 14px 0 16px; border-radius: 12px; background: var(--ink); color: var(--panel); font-weight: 600; white-space: nowrap; }
+.go:hover { background: #2e2b26; }
+.notice { margin: 0 12px 12px; padding: 10px 12px; border-radius: 10px; background: var(--lime-wash); font-size: 14px; line-height: 20px; }
+.examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.ex { display: grid; gap: 10px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); transition: border-color 0.2s, background 0.2s; }
+.ex:hover { border-color: var(--ink); background: var(--stage); }
+.ex b { font-size: 14px; line-height: 19px; font-weight: 600; letter-spacing: -0.01em; }
+.mini, .scale { display: flex; gap: 2px; height: 6px; }
+.mini i, .scale i { display: block; min-width: 5px; border-radius: 3px; }
+.mini .confirmed, .scale .pro { background: var(--blue); }
+.mini .question { background: var(--amber); }
+.mini .diverges, .scale .con { background: var(--rose); }
+.mini .nodata { box-shadow: inset 0 0 0 1px var(--fine); }
+.versions { text-align: center; font-size: 13px; color: var(--fine); }
+
+/* Пульт: видение, радар, разбор */
+.desk { --left: clamp(240px, 22vw, 320px); --right: clamp(300px, 28vw, 400px); flex: 1; min-height: 0; display: grid; grid-template-columns: var(--left) minmax(0, 1fr) var(--right); gap: 12px; transition: grid-template-columns 0.6s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.desk.building { grid-template-columns: var(--left) minmax(0, 1fr) 0px; gap: 12px 6px; }
+.panel { min-width: 0; min-height: 0; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); }
+.label { font: 400 11px/16px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fine); }
+
+.vision { padding: 18px 12px 12px 20px; display: grid; grid-template-rows: auto minmax(0, auto) auto minmax(0, 1fr); gap: 8px; }
+.vision-text { max-height: 34vh; overflow-y: auto; padding-right: 8px; font-size: 15px; line-height: 1.6; letter-spacing: -0.005em; text-wrap: pretty; scrollbar-width: thin; }
+.vision .label + .vision-text + .label { margin-top: 8px; }
+.premises { overflow-y: auto; display: grid; gap: 2px; align-content: start; margin-left: -8px; padding-right: 4px; scrollbar-width: thin; }
+.prem { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; width: 100%; padding: 7px 8px; border-radius: 12px; border: 1px solid transparent; font-size: 13px; line-height: 18px; transition: background 0.2s, border-color 0.2s, opacity 0.3s; }
+.prem.off { opacity: 0; pointer-events: none; }
+.prem:hover, .prem.hot { background: var(--line-soft); }
+.prem.sel { border-color: var(--ink); background: var(--stage); }
+.prem .badge { width: 24px; height: 24px; font-size: 12px; }
+mark.anchor { background: none; cursor: pointer; transition: background 0.4s, box-shadow 0.2s; }
+mark.anchor sup { margin-left: 2px; font-size: 10px; font-weight: 700; opacity: 0; transition: opacity 0.4s; }
+mark.anchor.on { background: var(--lime-wash); }
+mark.anchor.on sup { opacity: 1; }
+.ready mark.anchor.confirmed { background: var(--blue-wash); }
+.ready mark.anchor.question { background: var(--amber-wash); }
+.ready mark.anchor.diverges { background: var(--rose-wash); }
+.ready mark.anchor.nodata { background: none; box-shadow: inset 0 -1px 0 var(--fine); }
+mark.anchor.sel, mark.anchor.hot { box-shadow: 0 0 0 1.5px var(--ink); }
+
+.scene { position: relative; overflow: hidden; min-width: 0; min-height: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 6px; padding: 18px 20px 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--stage); background-image: linear-gradient(var(--line-soft) 1px, transparent 1px), linear-gradient(90deg, var(--line-soft) 1px, transparent 1px); background-size: 56px 56px; background-position: center; }
+.scene-head { display: flex; align-items: flex-start; gap: 8px; min-height: 38px; }
+.headline { flex: 1; min-width: 0; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.05; font-weight: 700; letter-spacing: -0.045em; }
+.views { display: inline-flex; flex: none; padding: 2px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); }
+.views button { height: 28px; padding: 0 10px; border-radius: 8px; font-size: 13px; font-weight: 500; }
+.views button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.help { position: relative; flex: none; }
+.help > summary { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font-weight: 600; }
+.help > summary:hover, .help[open] > summary { border-color: var(--ink); }
+.help-body { position: absolute; right: 0; top: 38px; z-index: 5; width: min(300px, 76vw); display: grid; gap: 5px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--ink); background: var(--panel); font-size: 13px; line-height: 18px; color: var(--body); }
+.building .views, .building .help { visibility: hidden; }
+.accent { padding: 0 3px; background: linear-gradient(transparent 58%, var(--line) 58%); }
+.accent.diverges { background: linear-gradient(transparent 58%, var(--rose) 58%); }
+.accent.question { background: linear-gradient(transparent 58%, var(--amber) 58%); }
+.accent.confirmed { background: linear-gradient(transparent 58%, var(--blue) 58%); }
+.radar-wrap { min-height: 0; }
+.radar { display: block; width: 100%; height: 100%; overflow: visible; }
+.layer { transition: opacity 0.4s; }
+.map-layer { opacity: 0; }
+.mode-map .radar-layer { opacity: 0; }
+.mode-map .map-layer { opacity: 1; }
+.mode-map #orbit, .mode-map #links { opacity: 0; pointer-events: none; }
+#orbit, #links { transition: opacity 0.4s; }
+.zone { fill: none; stroke: #bdb9b0; stroke-width: 1; }
+.zone.core { stroke: var(--ink); }
+.zone.few { stroke-dasharray: 3 5; }
+.sector-label { font: 600 11px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; fill: var(--ink); paint-order: stroke; stroke: var(--stage); stroke-width: 6px; }
+.frame { fill: none; stroke: var(--ink); stroke-width: 1; }
+.axis { stroke: #bdb9b0; stroke-width: 1; }
+.axis.dash { stroke-dasharray: 3 5; }
+.quad { font: 400 10px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; fill: var(--fine); }
+.ring { fill: none; stroke: #bdb9b0; stroke-width: 1; }
+.ring.confirmed { stroke: var(--ink); }
+.ring.nodata { stroke-dasharray: 3 5; }
+.spoke { stroke: var(--line); stroke-width: 1; }
+.ring-label { font: 400 10px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; fill: var(--fine); paint-order: stroke; stroke: var(--stage); stroke-width: 6px; }
+.beam { fill: url(#beam-fill); transform-origin: 500px 320px; animation: spin 5s linear infinite; }
+.ready .beam { display: none; }
+
+.pt { cursor: pointer; outline: none; transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.3s; }
+.pt.off { opacity: 0; pointer-events: none; }
+.pt-in { transition: transform 0.2s; }
+.pt-size { transition: transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.pt:hover .pt-in, .pt.hot .pt-in, .pt:focus-visible .pt-in { transform: scale(1.14); }
+.pt .shape { stroke: var(--ink); stroke-width: 1.25; fill: var(--stage); vector-effect: non-scaling-stroke; }
+.pt.crit2 .shape { stroke-width: 2; }
+.pt.crit3 .shape { stroke-width: 3.25; }
+.pt .dia, .pt.diverges .cir { display: none; }
+.pt.diverges .dia { display: inline; }
+.pt.confirmed .shape { fill: var(--blue); }
+.pt.question .shape { fill: var(--amber); }
+.pt.diverges .shape { fill: var(--rose); }
+.pt.nodata .shape { stroke-dasharray: 3 3; }
+.pt text { font: 600 13px/1 var(--font); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.pt .halo { display: none; fill: none; stroke: var(--violet); stroke-width: 2.25; vector-effect: non-scaling-stroke; }
+.pt.k1 .h1, .pt.k2 .h1, .pt.k2 .h2, .pt.k3 .halo { display: inline; }
+.pt .moved { display: none; fill: var(--ink); }
+.ready .pt.shift-up .moved.up, .ready .pt.shift-down .moved.down { display: inline; }
+.pt .hyp-dot { display: none; fill: var(--lime); stroke: var(--ink); stroke-width: 1.25; }
+.pt.has-hyp .hyp-dot { display: inline; }
+.pt .lock { fill: none; stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity 0.2s; }
+.pt.sel .lock { opacity: 1; }
+.pt:focus-visible .shape { stroke-width: 2.5; }
+
+.node { opacity: 0; cursor: default; outline: none; transition: opacity 0.4s; }
+.node.on { opacity: 1; }
+.ready .node { cursor: pointer; }
+.node circle { fill: var(--stage); stroke: var(--ink); stroke-width: 1.5; }
+.node.riv circle { fill: var(--violet); }
+.node.out circle { fill: var(--amber); stroke-dasharray: 3 2.5; }
+.node:focus-visible circle { stroke-width: 3; }
+.node text { font: 400 12px/1 var(--font); fill: var(--body); }
+.node .n { font-weight: 700; fill: var(--ink); }
+.ready .node text, .tight .node text { display: none; }
+.link { stroke: var(--violet); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: 0; transition: opacity 0.4s; }
+.link.on { opacity: 1; }
+.ready .link { opacity: 0; }
+.ready .link.sel, .ready .link.hot { opacity: 1; }
+
+.ticker { min-height: 18px; font: 400 12px/18px var(--mono); color: var(--fine); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tally { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; font-size: 12px; line-height: 20px; color: var(--fine); }
+.tally li { display: inline-flex; align-items: baseline; gap: 5px; }
+.tally b { font-size: 15px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
+.skip { position: absolute; right: 16px; bottom: 12px; height: 30px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--stage); font-size: 13px; }
+.skip:hover { border-color: var(--ink); }
+.ready .skip, .waiting .skip { display: none; }
+
+/* Частицы сборки: цитаты и точки предпосылок в полёте */
+.fx { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
+.p { position: absolute; left: 0; top: 0; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; border: 1px solid var(--ink); }
+.p.pro { background: var(--blue); }
+.p.con { background: var(--rose); }
+.p.token { width: 28px; height: 28px; margin: -14px 0 0 -14px; display: grid; place-items: center; background: var(--lime); font: 600 13px/1 var(--font); font-style: normal; }
+
+/* Разбор выбранной предпосылки */
+.inspector { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; padding: 16px 6px 0 18px; overflow: hidden; transition: opacity 0.5s 0.2s; }
+.building .inspector { opacity: 0; padding: 0; border-width: 0; }
+.insp-head { display: flex; align-items: center; gap: 8px; padding-right: 12px; }
+.badge { width: 28px; height: 28px; display: inline-grid; place-items: center; flex: none; border-radius: 50%; border: 1.25px solid var(--ink); font-size: 13px; line-height: 1; }
+.badge b { font-weight: 700; }
+.badge.confirmed, .tag.confirmed { background: var(--blue); }
+.badge.question, .tag.question { background: var(--amber); }
+.badge.diverges, .tag.diverges { background: var(--rose); }
+.badge.diverges { border-radius: 5px; transform: rotate(45deg) scale(0.86); }
+.badge.diverges b { transform: rotate(-45deg); }
+.badge.nodata { border-style: dashed; }
+.tag { padding: 3px 9px; border-radius: 8px; font-size: 12px; line-height: 18px; font-weight: 600; }
+.tag.nodata { box-shadow: inset 0 0 0 1px var(--fine); }
+.shift { font-size: 12px; color: var(--fine); border-bottom: 1px dotted var(--fine); cursor: help; }
+.facts { display: flex; flex-wrap: wrap; gap: 4px 6px; font-size: 12px; line-height: 18px; color: var(--body); }
+.facts span { padding: 1px 8px; border-radius: 7px; box-shadow: inset 0 0 0 1px var(--line); cursor: help; }
+.nav { margin-left: auto; display: inline-flex; gap: 4px; }
+.nav button, .close { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); line-height: 1; transition: border-color 0.2s; }
+.nav button:hover, .close:hover { border-color: var(--ink); }
+.insp-scroll { overflow-y: auto; display: grid; gap: 12px; align-content: start; padding: 2px 12px 16px 0; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.inspector h2 { font-size: 20px; line-height: 1.22; font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+/* На широком экране предпосылка видна слева в списке; строка в разборе нужна только на узком. */
+.prem-line { display: none; font-size: 13px; line-height: 18px; color: var(--body); }
+/* Гипотеза — трактовка: пунктирная рамка отличает её от фактов и счёта. */
+.hyp { display: grid; gap: 8px; padding: 14px 16px; border-radius: 16px; border: 1px dashed var(--ink); background: var(--lime-wash); }
+.hyp .label span { cursor: help; }
+.hyp h2 { font-size: 17px; line-height: 1.25; }
+.hyp dl { margin: 2px 0 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; font-size: 13px; line-height: 19px; }
+.hyp dt { font-weight: 600; white-space: nowrap; }
+.hyp dd { margin: 0; }
+.ev.basis { padding-left: 10px; box-shadow: inset 3px 0 0 var(--lime); }
+.ev .src b { font-weight: 600; color: var(--ink); }
+details > summary { cursor: pointer; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+.todo > summary { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 10px; background: var(--ink); color: var(--panel); font-size: 14px; font-weight: 600; }
+.todo > summary::after { content: "?"; width: 16px; height: 16px; display: grid; place-items: center; border-radius: 50%; border: 1px solid currentColor; font-size: 11px; line-height: 1; }
+.todo[open] > summary::after { content: "×"; }
+.todo p { margin-top: 8px; font-size: 13px; line-height: 19px; color: var(--body); }
+.scale { height: 8px; }
+.scale i { border: 1px solid var(--ink); border-radius: 4px; }
+.ev-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ev-tabs button { padding: 4px 10px; border-radius: 9px; border: 1px solid var(--line); font-size: 13px; line-height: 20px; font-weight: 500; }
+.ev-tabs button b { font-weight: 700; }
+.ev-tabs button:hover { border-color: var(--ink); }
+.ev-tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+.ev { display: grid; gap: 4px; padding: 10px 0; border-top: 1px solid var(--line); }
+.ev summary { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; }
+.ev summary mark { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.ev .ctx { margin-top: 6px; font-size: 13px; line-height: 19px; color: var(--body); overflow-wrap: anywhere; }
+.ev .ctx .dim { color: var(--body); }
+.ev .note { font-size: 13px; line-height: 19px; color: var(--body); }
+.ev .src { font-size: 12px; line-height: 17px; color: var(--fine); overflow-wrap: anywhere; }
+.none { font-size: 14px; color: var(--fine); }
+
+/* Радар с кольцами */
+.zring { fill: none; stroke: #bdb9b0; stroke-width: 1; }
+.zring.in { fill: var(--blue-wash); stroke: var(--ink); }
+.zring.out { stroke-dasharray: 3 5; }
+.zpt { cursor: pointer; outline: none; transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.35s; }
+.zpt.off { opacity: 0; pointer-events: none; }
+.zpt:hover .pt-in, .zpt:focus-visible .pt-in { transform: scale(1.12); }
+.zpt .dot { stroke: var(--ink); stroke-width: 1.25; vector-effect: non-scaling-stroke; fill: var(--stage); transition: fill 0.4s; }
+.zpt.z-in .dot { fill: var(--blue); }
+.zpt.z-change .dot { fill: var(--rose); }
+.zpt.z-out .dot { fill: var(--amber); }
+.zpt.unchecked .dot { fill: var(--stage); stroke-dasharray: 3 3; }
+.zpt .rival { fill: none; stroke: var(--violet); stroke-width: 2.5; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity 0.4s; }
+.zpt.rival .rival { opacity: 1; }
+.zpt text { font: 600 12px/1 var(--font); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.zpt.sel .dot, .zpt:focus-visible .dot { stroke-width: 3.5; }
+.zones .ring-label { fill: var(--body); }
+.zones .headline { font-size: 24px; }
+.accent.out { background: linear-gradient(transparent 58%, var(--amber) 58%); }
+.accent.nodata { background: linear-gradient(transparent 58%, var(--line) 58%); }
+.zones .badge.diverges { border-radius: 50%; transform: none; }
+.zones .badge.diverges b { transform: none; }
+.zones.ready mark.anchor.question { background: var(--rose-wash); }
+.zb { width: 22px; height: 22px; flex: none; display: inline-grid; place-items: center; border-radius: 50%; border: 1.25px solid var(--ink); font-size: 11px; line-height: 1; font-weight: 700; }
+.zb.z-in { background: var(--blue); }
+.zb.z-change { background: var(--rose); }
+.zb.z-out { background: var(--amber); }
+.zb.unchecked { background: none; border-style: dashed; }
+.over .label span { color: var(--fine); }
+.weak.check { border-style: dashed; }
+.riv-line { display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 18px; color: var(--body); }
+.riv-line i { width: 10px; height: 10px; flex: none; border-radius: 50%; border: 2.5px solid var(--violet); }
+.riv-list { margin: 0 0 8px; padding-left: 16px; font-size: 13px; line-height: 19px; color: var(--body); list-style: disc; }
+.riv-list a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Обзор «Что поменять» */
+.over-title { font-size: 22px; letter-spacing: -0.03em; }
+.over-n { margin-left: auto; font-size: 12px; color: var(--fine); cursor: help; }
+.over section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.insp-scroll.over { grid-template-columns: minmax(0, 1fr); }
+.weak-top { flex-wrap: wrap; }
+.weak-name { font-weight: 600; }
+.weak { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--stage); cursor: pointer; transition: border-color 0.2s; }
+.weak:hover, .weak.on { border-color: var(--ink); }
+.weak.out { border-style: dashed; }
+.weak-top { display: flex; align-items: center; gap: 8px; font-size: 12px; line-height: 18px; }
+.weak-top .badge { width: 22px; height: 22px; font-size: 11px; }
+.weak-top .tag { padding: 1px 8px; border-radius: 7px; font-weight: 600; }
+.tag.out { background: var(--amber); }
+.dot-out { width: 12px; height: 12px; flex: none; border-radius: 50%; background: var(--amber); border: 1.5px dashed var(--ink); }
+.weak-n { margin-left: auto; color: var(--fine); white-space: nowrap; }
+.weak h3 { font-size: 15px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; text-wrap: pretty; }
+.do { padding: 8px 10px; border-radius: 10px; background: var(--lime-wash); font-size: 13.5px; line-height: 19px; }
+.do b { display: block; font-size: 11px; line-height: 15px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--body); }
+.basis > summary { display: inline-block; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.basis[open] > summary { margin-bottom: 8px; }
+.basis-line { font-size: 13px; line-height: 19px; color: var(--body); margin-bottom: 6px; }
+.basis-line b { font-weight: 600; color: var(--ink); }
+.basis .scale { margin-bottom: 10px; }
+.basis .ev-tabs { margin-bottom: 4px; }
+.more { justify-self: start; margin-top: 6px; font-size: 13px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.rest > summary { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; font-weight: 500; }
+.rest > summary span { color: var(--fine); font-weight: 400; }
+.theme.on > summary b { text-decoration: underline; text-underline-offset: 3px; }
+.node.out.sel circle { stroke-width: 3.5; }
+
+/* Листы: рекомендации и источники */
+.sheet { margin: 0 0 0 auto; width: min(440px, 100%); height: 100vh; max-height: 100vh; padding: 0; border: 0; border-left: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.sheet[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.sheet::backdrop { background: rgba(23, 21, 18, 0.28); }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 16px 8px 22px; }
+.sheet-head h2 { font-size: 26px; line-height: 1.1; font-weight: 700; letter-spacing: -0.04em; }
+.sheet-body { overflow-y: auto; padding: 8px 22px 20px; display: grid; gap: 22px; align-content: start; }
+.sheet h3 { display: flex; justify-content: space-between; padding-bottom: 6px; border-bottom: 1px solid var(--ink); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.sheet h3 span { font-weight: 400; color: var(--fine); }
+.row { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: center; width: 100%; padding: 10px 4px 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.4; }
+.row:hover { background: var(--line-soft); }
+.row-text { display: grid; gap: 2px; }
+.row-text b { font-weight: 600; }
+.row-text span { font-size: 13px; line-height: 18px; color: var(--body); }
+.row { align-items: start; }
+.pairs li { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.pairs li span:last-child { color: var(--fine); text-align: right; }
+.sheet-lead { font-size: 15px; line-height: 1.45; color: var(--body); }
+.themes { display: grid; }
+.theme { border-bottom: 1px solid var(--line); }
+.theme > summary { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 12px 0; font-size: 15px; line-height: 1.35; }
+.theme > summary b { font-weight: 600; }
+.theme > summary span { flex: none; font-size: 13px; color: var(--fine); }
+.theme > summary:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.theme[open] > summary { border-bottom: 1px solid var(--ink); }
+.theme .ev:first-child { border-top: 0; }
+.bar-acts button b { margin-left: 4px; font-weight: 700; }
+.how > summary { font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.how p { margin-top: 8px; font-size: 13px; line-height: 19px; color: var(--body); }
+.sheet-foot { padding: 12px 22px 18px; border-top: 1px solid var(--line); }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 1000px) {
+  body { height: auto; min-height: 100vh; overflow: auto; }
+  main { overflow: visible; }
+  .bar { flex-wrap: wrap; }
+  .bar-title { position: static; transform: none; max-width: none; margin-left: auto; }
+  .bar-acts { flex: 1 1 100%; flex-wrap: wrap; margin-left: 0; }
+  .bar-acts:empty { display: none; }
+  .desk, .desk.building { grid-template-columns: 1fr; }
+  .vision-text { max-height: none; overflow: visible; }
+  .premises { overflow: visible; }
+  .prem-line { display: block; }
+  .scene { min-height: 480px; }
+  .inspector { padding: 16px 18px 0; scroll-margin-top: 8px; }
+  .building .inspector { display: none; }
+  .insp-scroll { overflow: visible; padding-right: 0; }
+  .examples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .examples { grid-template-columns: 1fr; }
+  .bar-acts button { padding: 0 9px; font-size: 13px; }
+  .engine { margin-left: 0; }
+  .go { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .beam { display: none; }
+}
+@media print {
+  .bar-acts, .skip, .fx { display: none; }
+  body { height: auto; overflow: visible; }
+}
+
+/* Радар с кольцами: одна форма и один цвет. Кольцо само говорит, где тема; цвет его не повторяет.
+   Бледная точка — данных мало; фиолетовый ободок — есть у конкурентов. */
+.zring.in { fill: none; }
+.zpt.z-in .dot, .zpt.z-change .dot, .zpt.z-out .dot { fill: var(--blue); }
+.zpt.unchecked .dot { fill: var(--blue-wash); stroke: #bdb9b0; stroke-dasharray: none; }
+.zpt.unchecked text { fill: var(--fine); }
+.zb.z-in, .zb.z-change, .zb.z-out { background: var(--blue); }
+.zb.unchecked { background: var(--blue-wash); border: 1.25px solid #bdb9b0; color: var(--fine); }
+.zones .badge.confirmed, .zones .badge.question, .zones .badge.diverges, .zones .tag.confirmed, .zones .tag.question, .zones .tag.diverges { background: var(--blue); }
+.zones .badge.nodata { background: var(--blue-wash); border: 1.25px solid #bdb9b0; color: var(--fine); }
+.zones .tag.nodata { background: var(--blue-wash); box-shadow: none; color: var(--body); }
+.zones.ready mark.anchor.confirmed, .zones.ready mark.anchor.question, .zones.ready mark.anchor.diverges { background: var(--blue-wash); }
+.zones .accent, .zones .accent.diverges, .zones .accent.out, .zones .accent.nodata, .zones .accent.confirmed { background: linear-gradient(transparent 58%, var(--blue) 58%); }
+.zones .weak.out, .zones .weak.check { border-style: solid; }
+.zlegend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin: 2px 0 6px; font-size: 12px; line-height: 18px; color: var(--body); }
+.zlegend li { display: inline-flex; align-items: center; gap: 7px; }
+.zlegend i { flex: none; display: inline-block; border-radius: 50%; background: var(--blue); border: 1.25px solid var(--ink); }
+.zlegend .s1 { width: 8px; height: 8px; margin-right: -3px; }
+.zlegend .s2 { width: 15px; height: 15px; }
+.zlegend .pale { width: 13px; height: 13px; background: var(--blue-wash); border-color: #bdb9b0; }
+.zlegend .riv { width: 11px; height: 11px; box-shadow: 0 0 0 2px var(--panel), 0 0 0 4.5px var(--violet); margin: 0 4px; }
+.building .zlegend { visibility: hidden; }
+
+/* Акценты: главное на сцене — название продукта; счёт «поменять / добавить / проверить» — в правой панели. */
+.zones .headline { font-size: 30px; }
+.zones .inspector { grid-template-rows: auto auto minmax(0, 1fr); }
+.zones .inspector:has(.insp-scroll:not(.over)) { grid-template-rows: auto minmax(0, 1fr); }
+.over-sum { padding-right: 12px; font-size: 15px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.zones .over-title { font-size: 18px; }
+.zones .ring-label { font: 600 13.5px/1 var(--font); letter-spacing: -0.005em; text-transform: none; fill: var(--ink); stroke-width: 8px; }
+/* Три колонки — три вопроса: что сказано, где расходится, что сделать. Счётчики — справа, в «На чём построено». */
+.zones.ready .tally { display: none; }
+.built { padding-top: 12px; border-top: 1px solid var(--line); }
+.built-n { display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 13px; line-height: 20px; color: var(--body); }
+.built-n b { font-size: 15px; font-weight: 700; color: var(--ink); }
+.built-acts { display: flex; gap: 16px; }
+.built-acts .more { margin-top: 0; }
+/* В новом радаре верхней полосы нет: «Новый разбор» — в левой колонке, «↻» — рядом с «?» над радаром. */
+body:has(.desk.zones) .bar { display: none; }
+body:has(.desk.zones) main { padding-top: 12px; }
+.back { justify-self: start; align-self: start; margin-bottom: 4px; padding: 5px 11px; border-radius: 10px; border: 1px solid var(--ink); font-size: 13px; font-weight: 500; }
+.back:hover { background: var(--line-soft); }
+.zones .scene-head .headline { margin-right: auto; }
+.round { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); font-weight: 600; }
+.round:hover { border-color: var(--ink); }
+.building .round { visibility: hidden; }
+.zones .vision { grid-template-rows: auto auto minmax(0, auto) auto minmax(0, 1fr); }
+.left-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.left-acts .back { margin-bottom: 0; }
+.zlegend .num { width: 16px; height: 16px; display: inline-grid; place-items: center; font-style: normal; font-size: 9px; font-weight: 700; line-height: 1; }
+/* Название продукта — над видением слева; кнопки — вверху правой панели; над радаром ничего. */
+.zones .inspector { grid-template-rows: auto auto auto minmax(0, 1fr); }
+.zones .scene-head { display: none; }
+.zones .vision .headline { font-size: 26px; line-height: 1.1; margin-bottom: 6px; }
+.zones .left-acts { justify-content: flex-end; padding-right: 12px; margin-bottom: 0; }
+/* Гипотезы по категориям — вкладками. */
+.ztabs { padding-right: 12px; }
+.ztabs button:disabled { opacity: 0.4; cursor: default; }
+.ztabs button:disabled:hover { border-color: var(--line); }
+.keep-list { display: grid; }
+.ztabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.ztabs button { padding: 4px 2px; font-size: 12.5px; text-align: center; white-space: nowrap; }
+.ztabs { display: flex; flex-wrap: nowrap; gap: 3px; }
+.ztabs button { flex: 1 1 auto; padding: 4px 5px; font-size: 12px; letter-spacing: -0.01em; }
+/* Кнопки — в строке заголовка «Гипотезы», мелкие. */
+.zones .inspector { grid-template-rows: auto auto minmax(0, 1fr); }
+.head-acts { margin-left: auto; display: inline-flex; gap: 5px; }
+.head-acts .back { margin: 0; padding: 3px 9px; border-radius: 8px; border-color: var(--line); font-size: 12px; line-height: 18px; }
+.head-acts .back:hover { border-color: var(--ink); background: none; }
+/* Свободные углы поля радара: источники отзывов слева, конкуренты справа. */
+.zones .radar-wrap { position: relative; }
+.corner { position: absolute; top: 4px; z-index: 2; max-width: 132px; font-size: 12px; line-height: 17px; color: var(--body); }
+.corner.tl { left: 6px; }
+.corner.tr { right: 6px; text-align: right; }
+.corner .label { margin-bottom: 3px; }
+.corner ul { display: grid; gap: 1px; }
+.corner b { font-weight: 700; color: var(--ink); }
+.corner a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.building .corner { visibility: hidden; }
+.corner a { text-decoration: none; color: inherit; }
+.corner li { background: var(--stage); }
+/* Подробный вид в новом радаре: одна кнопка «Назад»; карточки списка кликабельны целиком. */
+.zones .nav .back { width: auto; height: auto; margin: 0; padding: 3px 9px; border-radius: 8px; border: 1px solid var(--line); font-size: 12px; line-height: 18px; }
+.zones .nav .back:hover { border-color: var(--ink); background: none; }
+.prem-line.show { display: block; font-size: 13px; color: var(--body); }
+.zones .hyp { border-style: solid; border-color: var(--line); }
+
+/* Цвет = кольцо: полоса на радаре, точки в ней, метки и вкладки справа — одного цвета. Бледное — данных мало. */
+.zring.out { fill: var(--amber-wash); fill-opacity: 0.55; }
+.zring.change { fill: var(--rose-wash); fill-opacity: 0.75; }
+.zring.in { fill: var(--blue-wash); fill-opacity: 1; }
+.zpt.z-in .dot { fill: var(--blue); }
+.zpt.z-change .dot { fill: var(--rose); }
+.zpt.z-out .dot { fill: var(--amber); }
+.zpt.unchecked .dot { fill: var(--stage); stroke: #a9a59c; }
+.zb.z-in { background: var(--blue); }
+.zb.z-change { background: var(--rose); }
+.zb.z-out { background: var(--amber); }
+.zb.unchecked { background: var(--stage); border: 1.25px solid #a9a59c; color: var(--fine); }
+.zones .badge.confirmed, .zones .tag.confirmed { background: var(--blue); }
+.zones .badge.question, .zones .badge.diverges, .zones .tag.question, .zones .tag.diverges { background: var(--rose); }
+.zones .badge.nodata { background: var(--stage); border: 1.25px solid #a9a59c; color: var(--fine); }
+.zones.ready mark.anchor.confirmed { background: var(--blue-wash); }
+.zones.ready mark.anchor.question, .zones.ready mark.anchor.diverges { background: var(--rose-wash); }
+.zones .insp-head .tag.confirmed:has(+ .nav) { background: var(--blue); }
+.zones .insp-head .zb.z-out + .tag { background: var(--amber); }
+.tdot { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; border: 1px solid var(--ink); vertical-align: 0; }
+.tdot.t-change { background: var(--rose); }
+.tdot.t-out { background: var(--amber); }
+.tdot.t-check { background: var(--stage); border-color: #a9a59c; }
+.tdot.t-keep { background: var(--blue); }
+.ztabs button[aria-selected="true"] .tdot { border-color: var(--panel); }
+.zlegend i { background: var(--stage); }
+.zlegend .pale { background: var(--stage); border-color: #a9a59c; }
+/* Связь радара со списками в углах при наведении */
+.corner li { cursor: default; padding: 0 3px; border-radius: 4px; transition: opacity 0.15s, background 0.15s; }
+.linking .corner li:not(.lit) { opacity: 0.3; }
+.linking .corner li.lit { background: var(--lime-wash); color: var(--ink); font-weight: 600; }
+.linking .zpt:not(.lit) { opacity: 0.25; }
+.zpt { transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.2s; }
+.zones .over-title { font-size: 26px; line-height: 1.1; letter-spacing: -0.03em; }
+.corner .label button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; }
+.corner .label button:hover { color: var(--ink); }
+.zones .inspector { grid-template-columns: minmax(0, 1fr); }
+.zones .insp-head { min-width: 0; }
+.ztabs { min-width: 0; }
+.ztabs button { flex: 1 1 0; min-width: 0; padding: 4px 2px; font-size: 11.5px; overflow: hidden; }
+.tdot { width: 7px; height: 7px; margin-right: 3px; }
+.ztabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.ztabs button { padding: 5px 10px; font-size: 13px; text-align: left; overflow: visible; }
+.tdot { width: 8px; height: 8px; margin-right: 6px; }
+.headline small { display: block; margin-top: 4px; font-size: 13px; line-height: 18px; font-weight: 400; letter-spacing: 0; color: var(--fine); }
+.zones .ring-label { stroke: none; paint-order: normal; }
+/* Цвета колец: есть в видении — зелёный, надо поменять — жёлтый, нет в видении — красный; мало данных — белый с серым контуром.
+   Переопределяются переменные, на которых построены кольца, точки, метки и вкладки. */
+.desk.zones { --blue: #a8c79b; --blue-wash: #e2eddb; --rose: #ebd07a; --rose-wash: #f7efcd; --amber: #df9a90; --amber-wash: #f6dfdb; }
+.zones .do, .zones .hyp { background: var(--line-soft); }
+.linking .corner li.lit { background: var(--line-soft); }
+.zones .ev summary mark, .zones .ctx mark { background: var(--line-soft); }
+/* Сторона радара — конкуренты: ободок больше не нужен, стороны подписаны в нижних углах. */
+.zpt .rival { display: none; }
+.zaxis { stroke: #bdb9b0; stroke-width: 1; stroke-dasharray: 2 5; }
+.corner.bl, .corner.br { top: auto; bottom: 4px; max-width: 150px; font-weight: 500; color: var(--body); }
+.corner.bl { left: 6px; }
+.corner.br { right: 6px; text-align: right; }
+.zlegend .help { position: relative; }
+.zlegend .help > summary { width: 22px; height: 22px; font-size: 12px; }
+.help.up .help-body { top: auto; bottom: 30px; right: -8px; width: min(340px, 80vw); }
+.help-body b { font-weight: 600; color: var(--ink); }
+/* Вторая ось радара — тон клиентов: подписи у концов вертикали. */
+.axis-label { font-size: 12px; font-weight: 500; fill: var(--body); }
+/* В радаре с кольцами основания раскрыты всегда: «На чём основано» — подпись раздела, а не кнопка. */
+.zones .basis > summary { pointer-events: none; cursor: default; text-decoration: none; list-style: none; font: 400 11px/16px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fine); }
+.zones .basis > summary::-webkit-details-marker { display: none; }
+/* Карточка сегмента радара: появляется при наведении на кольцо в одной из четвертей. */
+.zseg { fill: rgba(23, 21, 18, 0.07); pointer-events: none; }
+.seg-card { position: absolute; z-index: 6; width: 256px; display: grid; gap: 7px; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--ink); background: var(--panel); font-size: 13px; line-height: 18px; color: var(--body); pointer-events: none; }
+.seg-card[hidden] { display: none; }
+.seg-card b { font-weight: 600; font-size: 14px; line-height: 19px; color: var(--ink); }
+.seg-card dl { display: grid; grid-template-columns: auto 1fr; gap: 1px 10px; margin: 0; }
+.seg-card dt { color: var(--fine); }
+.seg-card dd { margin: 0; color: var(--ink); white-space: nowrap; }
+.seg-card small { font-size: 11.5px; line-height: 15px; color: var(--fine); }
+/* Ход разбора в радаре с кольцами — карточка того же вида, что и карточка сегмента. */
+.zones .progress { width: min(680px, calc(100% - 24px)); margin: 0 auto 10px; display: grid; gap: 6px; padding: 11px 16px; border-radius: 14px; border: 1px solid var(--ink); background: var(--panel); }
+.zones .progress .ticker { color: var(--body); }
+.zones.ready .progress, .zones.building .zlegend { display: none; }
+.zones .scene { grid-template-rows: minmax(0, 1fr) auto auto; }
+/* На главной верхней полосы с названием нет. */
+body:has(.start) .bar { display: none; }
+body:has(.start) main { padding-top: 40px; }
+/* Плитки примеров одной высоты — по плитке с названием в две строки; полоска прижата к низу. */
+.examples { grid-auto-rows: 1fr; }
+.ex { min-height: 82px; align-content: space-between; }
+/* Главная: первый экран — заголовок и поле ввода по центру; готовые примеры — ниже, пролистыванием. */
+body:has(.start) main { padding-top: 0; overflow-y: auto; display: block; scroll-snap-type: y proximity; scroll-behavior: smooth; }
+.start { margin: 0 auto; padding: 0; display: block; }
+.hero { position: relative; min-height: calc(100vh - 12px); display: grid; align-content: center; justify-items: center; gap: 18px; padding: 24px 0 72px; scroll-snap-align: start; }
+.hero h1 { font-size: clamp(36px, 5.4vw, 60px); }
+.lead { max-width: 540px; font-size: 16px; line-height: 24px; color: var(--body); text-align: center; text-wrap: balance; }
+.hero .composer { width: min(600px, 100%); margin-top: 8px; }
+.to-examples { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--body); }
+.to-examples:hover { color: var(--ink); background: var(--line-soft); }
+.examples-block { min-height: calc(100vh - 12px); display: grid; align-content: center; gap: 12px; padding: 28px 0 40px; scroll-snap-align: start; }
+.examples-block > .label { text-align: center; }
+@media (prefers-reduced-motion: reduce) { body:has(.start) main { scroll-behavior: auto; } }
+/* Поле ввода — узкое; без модели кнопка «Разобрать» неактивна, в карточке — подсказка про готовые примеры. */
+.hero .composer { width: min(480px, 100%); }
+.lead { max-width: 480px; }
+.go { margin-left: auto; }
+.go:disabled { background: var(--line); color: var(--fine); cursor: not-allowed; }
+.engine-note { margin: 0 12px 12px; padding: 10px 12px; border-radius: 10px; background: var(--line-soft); font-size: 13.5px; line-height: 19px; color: var(--body); }
+.engine-note[hidden] { display: none; }
+.engine-note button { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+/* Примеры идут сразу под полем ввода, без отдельного экрана. */
+body:has(.start) main { scroll-snap-type: none; }
+.hero { min-height: 0; padding: clamp(40px, 11vh, 120px) 0 28px; }
+.examples-block { min-height: 0; padding: 0 0 48px; }
+/* Поле ввода: прежняя ширина, меньше по высоте. */
+.hero .composer { width: 100%; }
+.lead { max-width: 540px; }
+.composer textarea { min-height: 68px; padding: 16px 20px 4px; }
+/* Заголовок и поле ввода стоят на месте; листаются только плитки примеров. */
+body:has(.start) main { overflow: hidden; display: flex; flex-direction: column; }
+.start { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.hero { flex: none; padding-bottom: 16px; }
+.examples-block { flex: 1; min-height: 0; display: block; overflow-y: auto; padding: 4px 6px 24px 0; margin-right: -6px; scrollbar-width: thin; }
+/* Главная: блок с заголовком и полем опущен ниже. */
+.hero { padding-top: clamp(64px, 20vh, 220px); }
+/* Полоска на плитке примера — в цветах колец радара. */
+.mini .b-keep { background: #a8c79b; }
+.mini .b-change { background: #ebd07a; }
+.mini .b-out { background: #df9a90; }
+.mini .b-check { box-shadow: inset 0 0 0 1px var(--fine); }
+/* Поле радара без фоновой сетки. */
+.scene { background-image: none; }
+/* Тур по пульту: подсветка места и карточка шага. Затемнение нажатий не перехватывает. */
+.tour { position: fixed; inset: 0; z-index: 40; pointer-events: none; }
+.tour-hole { position: fixed; box-shadow: 0 0 0 9999px rgba(23, 21, 18, 0.34), 0 0 0 2px var(--ink); transition: left 0.35s, top 0.35s, width 0.35s, height 0.35s, border-radius 0.35s; }
+.tour-card { position: fixed; width: 300px; display: grid; gap: 6px; padding: 14px 16px 12px; border-radius: 16px; border: 1px solid var(--ink); background: var(--panel); font-size: 14px; line-height: 20px; color: var(--body); pointer-events: auto; transition: left 0.35s, top 0.35s; }
+.tour-card b { font-size: 16px; line-height: 21px; font-weight: 600; color: var(--ink); }
+.tour-n { font: 400 11px/14px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--fine); }
+.tour-acts { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; min-height: 34px; }
+.tour-next { margin-left: auto; height: 34px; padding: 0 14px; border-radius: 10px; background: var(--ink); color: var(--panel); font-weight: 600; }
+.tour-next:hover { background: #2e2b26; }
+.tour-skip { font-size: 13px; color: var(--fine); text-decoration: underline; text-underline-offset: 3px; }
+.tour-skip:hover { color: var(--ink); }
+.tour-wait { margin-left: auto; font-size: 13px; color: var(--fine); }
+.tour-open { font-size: 12px; font-weight: 500; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .tour-hole, .tour-card { transition: none; } }
+/* Главная: развилка — своё видение или готовый разбор; первая плитка один раз привлекает внимание. */
+.fork { font-size: 13px; line-height: 18px; color: var(--fine); }
+.hero { padding-bottom: 10px; }
+.examples .ex:first-child { animation: ex-hint 1.6s ease-in-out 0.8s 3; }
+@keyframes ex-hint { 50% { border-color: var(--ink); box-shadow: 0 0 0 4px rgba(23, 21, 18, 0.08); } }
+@media (prefers-reduced-motion: reduce) { .examples .ex:first-child { animation: none; } }
+/* Главная: запуск тура — маленькая кнопка в правом нижнем углу, вне поля ввода и плиток. */
+.tour-launch { position: fixed; right: 18px; bottom: 16px; z-index: 5; height: 32px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); font-size: 13px; font-weight: 500; color: var(--body); }
+.tour-launch:hover { border-color: var(--ink); color: var(--ink); }
+body:has(.tour) .tour-launch { display: none; }
+/* Рассказ во время сборки: списки в углах видны раньше, чем обычно, — о них идёт речь. */
+.desk.building.telling-src #corner-src, .desk.building.telling-riv #corner-riv { visibility: visible; }
+.story .tour-card p:not(.tour-n) { font-size: 13.5px; }
+/* Сборка радара втрое быстрее: переходы точек короче. */
+.desk.building .zpt { transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.12s; }
+/* Пока идёт тур, слой накрывает экран: нажимаются только кнопки тура. */
+.tour { pointer-events: auto; }
+.tour-hole { pointer-events: none; }
+/* Строка «ещё N площадок» в углу радара. */
+.src-more button { font-size: 12px; color: var(--fine); text-decoration: underline; text-underline-offset: 3px; }
+.src-more button:hover { color: var(--ink); }
+/* Живой разбор своего видения: время и «Остановить» — в карточке хода под радаром. */
+.live-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; font: 400 12px/18px var(--mono); color: var(--fine); }
+.live-stop { height: 28px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--ink); font: 500 13px/1 var(--font); color: var(--ink); }
+.live-stop:hover { background: var(--line-soft); }
+.zones.waiting .progress { display: grid; }
+.zones.waiting #corner-src { visibility: visible; }
+/* Целевое видение: переключатель, правки на месте, «Почему так». */
+.vlabel { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.vswitch { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; font: 500 12px/1 var(--font); letter-spacing: 0; text-transform: none; }
+.vswitch[hidden] { display: none; }
+.vswitch button { padding: 5px 10px; color: var(--body); }
+.vswitch button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+.vtarget .vision-text del { color: var(--fine); text-decoration-color: var(--fine); }
+.vtarget .vision-text ins { text-decoration: none; border-radius: 4px; padding: 1px 3px; cursor: pointer; color: var(--ink); }
+.vtarget .vision-text ins.t-change { background: #f7efcd; }
+.vtarget .vision-text ins.t-add { background: #f6dfdb; }
+.vtarget .vision-text ins:hover, .vtarget .vision-text ins.on { box-shadow: 0 0 0 1px var(--ink); }
+.tpt { font: 600 10px/1 var(--font); margin-left: 3px; vertical-align: 4px; }
+.premises .why { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 8px; border-radius: 10px; cursor: pointer; }
+.premises .why:hover, .premises .why.on { background: var(--line-soft); }
+.premises .why b { font-size: 13px; font-weight: 600; color: var(--ink); }
+.premises .why p { font-size: 13px; line-height: 18px; color: var(--body); margin: 2px 0; }
+.premises .why small { font-size: 12px; color: var(--fine); }
+.vlabel { flex-wrap: wrap; row-gap: 6px; }
+.vswitch { flex: none; }
+/* Правая панель: снизу поле, список гипотез не обрезается вплотную к краю. */
+.zones .inspector { padding-bottom: 14px; }
+.zones .insp-scroll { padding-bottom: 12px; }
+/* Целевое видение: добавленное — красным, как кольцо «нет в видении». */
+.ready mark.anchor.t-add { background: #f6dfdb; }
+.badge.t-add { background: #df9a90; }
+/* Левая панель: видение и предпосылки разделены линией. */
+.zones #premises-label { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 6px; }
+
+/* ============ Тема «Радар видения»: светлая нейтральная гамма, Inter Variable (решение пользователя 10.12).
+   Меняет только цвета, шрифт и размеры текста — блоки и их расположение те же. ============ */
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('fonts/InterVariable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --font: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --canvas: #F9FBFA;          /* общий фон */
+  --panel: #FFFFFF;           /* боковые панели */
+  --stage: #FAFCFB;           /* поле радара */
+  --ink: #102320;             /* заголовки */
+  --text: #263D36;            /* обычный текст */
+  --body: #40564F;            /* второстепенный текст */
+  --fine: #40564F;
+  --line: #D7E1DC;            /* разделители */
+  --line-soft: #EFF4F1;       /* нейтральная подложка */
+  --act: #07553E;             /* кнопки и активные элементы */
+  --on-act: #FFFFFF;
+  --rec: #EEF7F1;             /* блок рекомендации */
+  --rec-line: #4F9979;
+  /* статусы радара: точка и кольцо */
+  --st-in: #67C89B;  --st-in-wash: #D9F3E5;
+  --st-ch: #F3C458;  --st-ch-wash: #FFF1CA;
+  --st-out: #F18E78; --st-out-wash: #FEE4DE;
+  --st-none: #A9A59C;
+  --lime-wash: var(--rec);
+}
+body { color: var(--text); font-family: var(--font); font-weight: 400; }
+.panel, .inspector, .vision { background: var(--panel); }
+.scene { background: var(--stage); }
+.desk.zones { --blue: var(--st-in); --blue-wash: var(--st-in-wash); --rose: var(--st-ch); --rose-wash: var(--st-ch-wash); --amber: var(--st-out); --amber-wash: var(--st-out-wash); }
+.zring.out { fill: var(--st-out-wash); fill-opacity: 1; }
+.zring.change { fill: var(--st-ch-wash); fill-opacity: 1; }
+.zring.in { fill: var(--st-in-wash); fill-opacity: 1; }
+.zring, .zaxis { stroke: var(--line); }
+.zring.in { stroke: var(--rec-line); }
+.zpt.unchecked .dot, .zones .badge.nodata, .zb.unchecked { stroke: var(--st-none); border-color: var(--st-none); }
+.zpt.unchecked .dot { fill: #FFFFFF; }
+.zb.unchecked, .zones .badge.nodata, .tdot.t-check, .zlegend .pale { background: #FFFFFF; border-color: var(--st-none); }
+.mini .b-keep { background: var(--st-in); }
+.mini .b-change { background: var(--st-ch); }
+.mini .b-out { background: var(--st-out); }
+.mini .b-check { box-shadow: inset 0 0 0 1px var(--st-none); }
+.ready mark.anchor.t-add, .vtarget .vision-text ins.t-add { background: var(--st-out-wash); }
+.vtarget .vision-text ins.t-change { background: var(--st-ch-wash); }
+.badge.t-add { background: var(--st-out); }
+/* Кнопки и активные элементы */
+.go, .tour-next, .vswitch button[aria-pressed="true"], .ev-tabs button[aria-selected="true"], .ztabs button[aria-pressed="true"] { background: var(--act); border-color: var(--act); color: var(--on-act); }
+.go:hover, .tour-next:hover { background: #0A6A4E; }
+.live-stop, .back, .tour-launch { border-color: var(--line); color: var(--act); }
+.ev-tabs button:hover, .back:hover, .tour-launch:hover { border-color: var(--act); }
+/* Блок рекомендации: светло-зелёная подложка и тонкая линия слева */
+.do { background: var(--rec); box-shadow: inset 2px 0 0 var(--rec-line); border-radius: 0 10px 10px 0; }
+.zones .do, .zones .hyp { background: var(--rec); }
+.hyp { border-color: var(--rec-line); }
+
+/* Типографика: 400 — текст, 500 — подписи и управление, 600 — заголовки и важные числа */
+.start h1, .hero h1 { font-size: 48px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+.zones .vision .headline, .zones .headline, .over-title { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.lead { font-size: 17px; font-weight: 400; color: var(--body); }
+.zones .vision .label, #vision-label, #premises-label, .basis > summary, .zones .basis > summary, .ex b { font: 600 14px/1.4 var(--font); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.vision-text, .ev summary, .ev .ctx { font-size: 14px; font-weight: 400; line-height: 1.5; }
+.go, .chip, .ztabs button, .ev-tabs button, .back, .vswitch, .vswitch button, .tour-next, .tour-skip, .tour-launch, .live-stop, .more, .src-more button { font-size: 12px; font-weight: 500; }
+.corner, .corner li, .corner .label, .corner .label button, .tally, .tally li, .zlegend, .zlegend li, .weak-n, .ev .src, .live-meta { font-size: 10px; }
+.tally b, .corner b, .ztabs button b { font-weight: 600; }
+.weak h3, .hyp h2 { font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--ink); }
+.do, .hyp dd, .check-how, .weak .do { font-size: 12px; font-weight: 400; line-height: 1.45; color: var(--text); }
+.do b, .hyp dt { font-size: 11px; font-weight: 500; letter-spacing: 0.02em; text-transform: none; color: var(--body); }
+
+@media (max-width: 520px) {
+  .start h1, .hero h1 { font-size: 32px; }
+  .lead { font-size: 14px; }
+  .go, .chip, .ztabs button, .ev-tabs button, .back, .vswitch, .vswitch button, .tour-next, .tour-skip, .tour-launch, .live-stop, .more, .src-more button { font-size: 13px; }
+  .corner, .corner li, .corner .label, .corner .label button, .tally, .tally li, .zlegend, .zlegend li, .weak-n, .ev .src, .live-meta { font-size: 11px; }
+  .weak h3, .hyp h2 { font-size: 14px; }
+  .do, .hyp dd, .check-how, .weak .do { font-size: 13px; }
+  .do b, .hyp dt { font-size: 12px; }
+}
+#inspector .over-title { font-size: 24px; font-weight: 600; }
+/* Поле ввода на главной — белое. */
+.composer { background: #FFFFFF; }
+/* Подзаголовок главной — в две строки: по ширине поля ввода. */
+.hero .lead { max-width: 720px; text-wrap: balance; }
+/* Левая панель: видение и предпосылки — поровну по высоте, каждая часть листается сама. */
+.zones .vision { grid-template-rows: auto auto minmax(0, 1fr) auto minmax(0, 1fr); }
+.zones .vision-text { max-height: none; min-height: 0; overflow-y: auto; }
+/* Моноширинный шрифт не используется: везде Inter Variable (решение пользователя 10.12). */
+:root { --mono: var(--font); }
+/* Фильтры гипотез: число — у правого края кнопки. */
+.ztabs button { display: flex; align-items: center; gap: 6px; }
+.ztabs button .tdot { flex: none; }
+.ztabs button b { margin-left: auto; }
+/* Радар: поля колец спокойнее, оси заметнее. */
+.zring.out, .zring.change, .zring.in { fill-opacity: 0.5; }
+.zaxis { stroke: #8FA79D; stroke-width: 1.25; stroke-dasharray: 4 4; }
+/* Типографика главной (задание пользователя 10.12): только Inter Variable. */
+.start, .start * { font-family: var(--font); }
+.start h1, .hero h1 { font-size: 48px; font-weight: 600; line-height: 1.15; }
+.hero .lead { font-size: 17px; font-weight: 400; }
+.composer textarea, .composer textarea::placeholder { font-size: 14px; font-weight: 400; }
+.composer .chip, .tour-launch { font-size: 12px; font-weight: 500; }
+.composer .go { font-size: 12px; font-weight: 600; }
+.engine-note { font-size: 12px; font-weight: 400; }
+.engine-note button { font-size: inherit; font-weight: 600; }
+.examples .ex b { font-size: 14px; font-weight: 600; line-height: 1.25; }
+@media (max-width: 520px) {
+  .start h1, .hero h1 { font-size: 32px; }
+  .hero .lead { font-size: 14px; }
+  .composer textarea, .composer textarea::placeholder { font-size: 16px; }
+  .composer .chip, .tour-launch, .composer .go, .engine-note { font-size: 13px; }
+}
+/* Цвета главной (задание пользователя 10.12). */
+body:has(.start) { background: #F9FBFA; }
+.start .composer { background: #FFFFFF; border-color: #B6C9BF; }
+.start .composer:focus-within { border-color: #07553E; }
+.start .composer textarea { color: #102320; }
+.start .composer textarea::placeholder { color: #40564F; }
+.start h1 { color: #102320; }
+.start .lead { color: #263D36; }
+.start .ex { background: #FFFFFF; border-color: #D7E1DC; }
+.start .ex b { color: #102320; }
+.start .ex:hover, .start .ex:focus-visible { background: #EAF5EE; border-color: #07553E; outline: none; }
+.start .go { background: #07553E; color: #FFFFFF; }
+.start .go:hover { background: #074C39; }
+.start .go:disabled, .start .go:disabled:hover { background: #E7EDE9; color: #64746D; }
+.start a, .engine-note button { color: #07553E; }
+.start :focus-visible { outline: 2px solid #07553E; outline-offset: 2px; }
+.engine-note { background: #EFF4F1; }
+.start .mini .b-keep { background: #67C89B; }
+.start .mini .b-change { background: #F3C458; }
+.start .mini .b-out { background: #F18E78; }
+.start .mini .b-check { background: #FFFFFF repeating-linear-gradient(135deg, #C0CEC7 0 1.5px, transparent 1.5px 4px); box-shadow: inset 0 0 0 1px #98AAA2; }
+/* Целевое видение: опоры предпосылок — как в текущем; добавленное подчёркнуто цветом кольца, убранное зачёркнуто. */
+.vtarget .vision-text ins, .vtarget .premises ins { text-decoration: none; color: var(--ink); border-radius: 3px; padding: 0 2px; }
+.vtarget .vision-text ins { cursor: pointer; }
+.vtarget .vision-text ins.t-change, .vtarget .premises ins.t-change { background: var(--st-ch-wash); box-shadow: inset 0 -2px 0 var(--st-ch); }
+.vtarget .vision-text ins.t-add { background: var(--st-out-wash); box-shadow: inset 0 -2px 0 var(--st-out); }
+.vtarget .vision-text ins.t-link { background: none; padding: 0; border-radius: 0; box-shadow: none; border-bottom: 1px dashed var(--fine); }
+.vtarget .vision-text ins sup { margin-left: 2px; font-size: 10px; font-weight: 700; }
+.vtarget .vision-text del, .vtarget .premises del { color: var(--fine); text-decoration: line-through; text-decoration-color: var(--fine); }
+.vtarget .vision-text ins:hover, .vtarget .vision-text ins.hot, .vtarget .vision-text ins.sel { outline: 1.5px solid var(--ink); }
+/* Без модели поиск в сети недоступен, как и «Разобрать». */
+.composer .chip:disabled { color: #64746D; background: #E7EDE9; border-color: #E7EDE9; cursor: not-allowed; }
+/* Без модели: пояснение — карточкой при наведении на «Разобрать», в стиле карточек радара. */
+.go-wrap { position: relative; display: inline-flex; }
+.go-tip { position: fixed; z-index: 40; width: 256px; display: none; gap: 6px; padding: 11px 13px; border-radius: 14px; border: 1px solid var(--ink); background: var(--panel); font-size: 13px; line-height: 18px; color: var(--body); text-align: left; }
+.go-tip::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 12px; }
+.go-tip b { font-weight: 600; font-size: 14px; line-height: 19px; color: var(--ink); }
+.go-tip button { justify-self: start; padding: 0; border: 0; background: none; font: inherit; font-weight: 600; color: var(--act); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.go-wrap:hover .go-tip:not([hidden]), .go-wrap:focus-within .go-tip:not([hidden]) { display: grid; }
+
+.composer-row .go-wrap { margin-left: auto; }

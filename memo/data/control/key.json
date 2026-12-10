@@ -1,0 +1,827 @@
+{
+  "expected": {
+    "reviews": 60,
+    "uniqueAuthors": 48,
+    "anonymousReviews": 4,
+    "repeats": {
+      "Ирина К.": 6,
+      "Антон В.": 2,
+      "Артём Л.": 2,
+      "Семён П.": 2
+    },
+    "for": {
+      "people": 9,
+      "reviews": 15,
+      "anonReviews": 1
+    },
+    "against": {
+      "people": 3
+    },
+    "other_cause": {
+      "people": 4,
+      "reviews": 5
+    },
+    "mixed": {
+      "people": 1
+    },
+    "relevantPeople": 17,
+    "loudest": {
+      "author": "Ирина К.",
+      "reviews": 6,
+      "ofReviews": 15
+    },
+    "timeline": {
+      "before": 3,
+      "after": 7
+    },
+    "assumptions": {
+      "A1": {
+        "confirms": 4,
+        "contradicts": 4
+      },
+      "A2": {
+        "confirms": 7,
+        "contradicts": 4
+      },
+      "A3": {
+        "confirms": 0,
+        "contradicts": 0
+      },
+      "A4": {
+        "confirms": 4,
+        "contradicts": 0
+      }
+    },
+    "untestedAssumptions": [
+      "A3"
+    ],
+    "stepMentions": {
+      "step": "Способ оплаты",
+      "for": 3,
+      "other_cause": 3
+    },
+    "funnel": {
+      "from": "Способ оплаты",
+      "to": "Подтверждение"
+    },
+    "verdict": "signal",
+    "link": "split"
+  },
+  "labels": [
+    {
+      "id": 1,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 2,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A2",
+          "stance": "confirms",
+          "quote": "привезли на следующий день"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 4,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A2",
+          "stance": "confirms",
+          "quote": "Главный плюс — доставка завтра"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 6,
+      "relevant": true,
+      "stance": "for",
+      "quote": "Добавьте оплату частями",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A1",
+          "stance": "contradicts",
+          "quote": "сразу такую сумму не потяну"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A4",
+          "stance": "confirms",
+          "quote": "Оформила заказ с телефона за пять минут"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 9,
+      "relevant": true,
+      "stance": "for",
+      "quote": "нельзя оплатить покупку в несколько платежей",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 10,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A2",
+          "stance": "confirms",
+          "quote": "Привезли на следующий день"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 12,
+      "relevant": true,
+      "stance": "for",
+      "quote": "Нужна рассрочка",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A1",
+          "stance": "contradicts",
+          "quote": "платить 60 тысяч одним платежом неудобно"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A2",
+          "stance": "contradicts",
+          "quote": "привезли через четыре дня"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 15,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 16,
+      "relevant": true,
+      "stance": "for",
+      "quote": "дошла до выбора способа оплаты, рассрочки нет, закрыла корзину",
+      "step": "Способ оплаты",
+      "assumptions": []
+    },
+    {
+      "id": 17,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A2",
+          "stance": "confirms",
+          "quote": "Доставили уже утром следующего дня"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "relevant": true,
+      "stance": "for",
+      "quote": "разбить платёж нельзя, и ушла к другому магазину",
+      "step": "Способ оплаты",
+      "assumptions": []
+    },
+    {
+      "id": 19,
+      "relevant": true,
+      "stance": "other_cause",
+      "quote": "На шаге оплаты не принимается моя карта",
+      "step": "Способ оплаты",
+      "assumptions": []
+    },
+    {
+      "id": 20,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A4",
+          "stance": "confirms",
+          "quote": "С телефона всё делается за один заход"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "relevant": true,
+      "stance": "for",
+      "quote": "Сделайте оплату частями",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A1",
+          "stance": "contradicts",
+          "quote": "сразу оплатить тяжело"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "relevant": true,
+      "stance": "for",
+      "quote": "Хочу оплату частями",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 23,
+      "relevant": true,
+      "stance": "for",
+      "quote": "У конкурентов уже можно платить частями, а у вас до сих пор нет",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 24,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 25,
+      "relevant": true,
+      "stance": "against",
+      "quote": "не надо навязывать рассрочки и кредиты",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A1",
+          "stance": "confirms",
+          "quote": "Я плачу сразу"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A2",
+          "stance": "contradicts",
+          "quote": "Доставка на следующий день — только на словах"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "relevant": true,
+      "stance": "for",
+      "quote": "на выборе способа оплаты увидела только карту целиком",
+      "step": "Способ оплаты",
+      "assumptions": [
+        {
+          "id": "A1",
+          "stance": "contradicts",
+          "quote": "Отложила покупку до зарплаты"
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A2",
+          "stance": "confirms",
+          "quote": "заказ в среду, в четверг уже дома"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "relevant": true,
+      "stance": "other_cause",
+      "quote": "На выборе способа оплаты нет СБП",
+      "step": "Способ оплаты",
+      "assumptions": []
+    },
+    {
+      "id": 30,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 31,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A2",
+          "stance": "confirms",
+          "quote": "доставка на завтра, как и обещали"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "relevant": true,
+      "stance": "for",
+      "quote": "без оплаты долями дорогие вещи тут не беру",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 33,
+      "relevant": true,
+      "stance": "other_cause",
+      "quote": "Снова не прошла оплата картой",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 34,
+      "relevant": true,
+      "stance": "for",
+      "quote": "Третий раз прошу оплату частями",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 35,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 36,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 37,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A4",
+          "stance": "confirms",
+          "quote": "Заказываю только через приложение на телефоне"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 39,
+      "relevant": true,
+      "stance": "for",
+      "quote": "Очень не хватает рассрочки на мебель",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 40,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 41,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A2",
+          "stance": "confirms",
+          "quote": "Доставка на следующий день работает"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "relevant": true,
+      "stance": "against",
+      "quote": "Оплата частями мне не нужна",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A1",
+          "stance": "confirms",
+          "quote": "плачу сразу"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A2",
+          "stance": "contradicts",
+          "quote": "Заказ шёл пять дней вместо одного"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 45,
+      "relevant": true,
+      "stance": "for",
+      "quote": "Без рассрочки крупную мебель у вас покупать не буду",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 46,
+      "relevant": true,
+      "stance": "other_cause",
+      "quote": "На выборе оплаты страница зависла",
+      "step": "Способ оплаты",
+      "assumptions": []
+    },
+    {
+      "id": 47,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 48,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 49,
+      "relevant": true,
+      "stance": "for",
+      "quote": "Частями было бы проще, а так взял только стол",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 50,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 51,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A2",
+          "stance": "confirms",
+          "quote": "назавтра всё привезли"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "relevant": true,
+      "stance": "against",
+      "quote": "рассрочка не интересна",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A1",
+          "stance": "confirms",
+          "quote": "Оплатил картой за минуту"
+        }
+      ]
+    },
+    {
+      "id": 53,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A4",
+          "stance": "confirms",
+          "quote": "Выбрал и оплатил с телефона за пару минут"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "relevant": true,
+      "stance": "for",
+      "quote": "Добавьте, наконец, рассрочку",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 55,
+      "relevant": true,
+      "stance": "other_cause",
+      "quote": "код из СМС так и не пришёл",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 56,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 57,
+      "relevant": true,
+      "stance": "against",
+      "quote": "Рассрочка не нужна",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A1",
+          "stance": "confirms",
+          "quote": "накопил и оплатил сразу"
+        }
+      ]
+    },
+    {
+      "id": 58,
+      "relevant": true,
+      "stance": "for",
+      "quote": "Когда появится оплата частями?",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 59,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A2",
+          "stance": "contradicts",
+          "quote": "Третий день жду доставку"
+        }
+      ]
+    },
+    {
+      "id": 60,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    }
+  ],
+  "lenient": {
+    "9": {
+      "may": [
+        "A1:contradicts"
+      ],
+      "mayStep": []
+    },
+    "15": {
+      "may": [
+        "A2:contradicts"
+      ],
+      "mayStep": []
+    },
+    "16": {
+      "may": [
+        "A1:contradicts"
+      ],
+      "mayStep": []
+    },
+    "18": {
+      "may": [
+        "A1:contradicts"
+      ],
+      "mayStep": []
+    },
+    "19": {
+      "may": [
+        "A1:confirms"
+      ],
+      "mayStep": []
+    },
+    "22": {
+      "may": [
+        "A1:contradicts"
+      ],
+      "mayStep": []
+    },
+    "23": {
+      "may": [
+        "A1:contradicts"
+      ],
+      "mayStep": []
+    },
+    "32": {
+      "may": [
+        "A1:contradicts"
+      ],
+      "mayStep": []
+    },
+    "33": {
+      "may": [
+        "A1:confirms"
+      ],
+      "mayStep": [
+        "Способ оплаты",
+        "Подтверждение"
+      ]
+    },
+    "34": {
+      "may": [
+        "A1:contradicts"
+      ],
+      "mayStep": [
+        "Корзина"
+      ]
+    },
+    "36": {
+      "may": [
+        "A1:confirms"
+      ],
+      "mayStep": []
+    },
+    "39": {
+      "may": [
+        "A1:contradicts"
+      ],
+      "mayStep": []
+    },
+    "44": {
+      "may": [
+        "A4:confirms",
+        "A4:contradicts"
+      ],
+      "mayStep": []
+    },
+    "45": {
+      "may": [
+        "A1:contradicts"
+      ],
+      "mayStep": []
+    },
+    "49": {
+      "may": [
+        "A1:contradicts"
+      ],
+      "mayStep": []
+    },
+    "53": {
+      "may": [
+        "A1:confirms"
+      ],
+      "mayStep": []
+    },
+    "54": {
+      "may": [
+        "A1:contradicts"
+      ],
+      "mayStep": []
+    },
+    "55": {
+      "may": [
+        "A1:confirms"
+      ],
+      "mayStep": [
+        "Способ оплаты",
+        "Подтверждение"
+      ]
+    },
+    "58": {
+      "may": [
+        "A1:contradicts"
+      ],
+      "mayStep": []
+    },
+    "60": {
+      "may": [
+        "A4:confirms"
+      ],
+      "mayStep": []
+    }
+  }
+}

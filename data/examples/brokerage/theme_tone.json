@@ -1,0 +1,67 @@
+[
+ {
+  "theme": 1,
+  "quote": 1,
+  "tone": "neutral"
+ },
+ {
+  "theme": 1,
+  "quote": 2,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 3,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 4,
+  "tone": "complaint"
+ },
+ {
+  "theme": 2,
+  "quote": 1,
+  "tone": "complaint"
+ },
+ {
+  "theme": 2,
+  "quote": 2,
+  "tone": "praise"
+ },
+ {
+  "theme": 2,
+  "quote": 3,
+  "tone": "complaint"
+ },
+ {
+  "theme": 3,
+  "quote": 1,
+  "tone": "praise"
+ },
+ {
+  "theme": 3,
+  "quote": 2,
+  "tone": "praise"
+ },
+ {
+  "theme": 3,
+  "quote": 3,
+  "tone": "complaint"
+ },
+ {
+  "theme": 4,
+  "quote": 1,
+  "tone": "complaint"
+ },
+ {
+  "theme": 4,
+  "quote": 2,
+  "tone": "complaint"
+ },
+ {
+  "theme": 4,
+  "quote": 3,
+  "tone": "complaint"
+ }
+]

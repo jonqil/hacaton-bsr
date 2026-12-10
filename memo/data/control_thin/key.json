@@ -1,0 +1,106 @@
+{
+  "expected": {
+    "reviews": 8,
+    "relevantPeople": 2,
+    "verdict": "insufficient"
+  },
+  "labels": [
+    {
+      "id": 1,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 2,
+      "relevant": true,
+      "stance": "for",
+      "quote": "нельзя оплатить покупку в несколько платежей",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 3,
+      "relevant": true,
+      "stance": "for",
+      "quote": "Нужна рассрочка",
+      "step": null,
+      "assumptions": [
+        {
+          "id": "A1",
+          "stance": "contradicts",
+          "quote": "платить 60 тысяч одним платежом неудобно"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 5,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 6,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 7,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    },
+    {
+      "id": 8,
+      "relevant": false,
+      "stance": null,
+      "quote": "",
+      "step": null,
+      "assumptions": []
+    }
+  ],
+  "lenient": {
+    "2": {
+      "may": [
+        "A1:contradicts"
+      ],
+      "mayStep": []
+    },
+    "4": {
+      "may": [
+        "A2:contradicts"
+      ],
+      "mayStep": []
+    },
+    "6": {
+      "may": [
+        "A1:confirms"
+      ],
+      "mayStep": []
+    },
+    "7": {
+      "may": [
+        "A4:confirms",
+        "A4:contradicts"
+      ],
+      "mayStep": []
+    }
+  }
+}

@@ -1,0 +1,347 @@
+[
+ {
+  "theme": 1,
+  "quote": 1,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 2,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 3,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 4,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 5,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 6,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 7,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 8,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 9,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 10,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 11,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 12,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 13,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 14,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 15,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 16,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 17,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 18,
+  "tone": "complaint"
+ },
+ {
+  "theme": 1,
+  "quote": 19,
+  "tone": "complaint"
+ },
+ {
+  "theme": 2,
+  "quote": 1,
+  "tone": "praise"
+ },
+ {
+  "theme": 2,
+  "quote": 2,
+  "tone": "complaint"
+ },
+ {
+  "theme": 2,
+  "quote": 3,
+  "tone": "complaint"
+ },
+ {
+  "theme": 2,
+  "quote": 4,
+  "tone": "complaint"
+ },
+ {
+  "theme": 2,
+  "quote": 5,
+  "tone": "complaint"
+ },
+ {
+  "theme": 2,
+  "quote": 6,
+  "tone": "complaint"
+ },
+ {
+  "theme": 2,
+  "quote": 7,
+  "tone": "complaint"
+ },
+ {
+  "theme": 2,
+  "quote": 8,
+  "tone": "complaint"
+ },
+ {
+  "theme": 2,
+  "quote": 9,
+  "tone": "complaint"
+ },
+ {
+  "theme": 2,
+  "quote": 10,
+  "tone": "complaint"
+ },
+ {
+  "theme": 2,
+  "quote": 11,
+  "tone": "complaint"
+ },
+ {
+  "theme": 2,
+  "quote": 12,
+  "tone": "complaint"
+ },
+ {
+  "theme": 2,
+  "quote": 13,
+  "tone": "complaint"
+ },
+ {
+  "theme": 3,
+  "quote": 1,
+  "tone": "complaint"
+ },
+ {
+  "theme": 3,
+  "quote": 2,
+  "tone": "complaint"
+ },
+ {
+  "theme": 3,
+  "quote": 3,
+  "tone": "complaint"
+ },
+ {
+  "theme": 3,
+  "quote": 4,
+  "tone": "complaint"
+ },
+ {
+  "theme": 3,
+  "quote": 5,
+  "tone": "complaint"
+ },
+ {
+  "theme": 3,
+  "quote": 6,
+  "tone": "complaint"
+ },
+ {
+  "theme": 3,
+  "quote": 7,
+  "tone": "complaint"
+ },
+ {
+  "theme": 3,
+  "quote": 8,
+  "tone": "complaint"
+ },
+ {
+  "theme": 3,
+  "quote": 9,
+  "tone": "complaint"
+ },
+ {
+  "theme": 3,
+  "quote": 10,
+  "tone": "complaint"
+ },
+ {
+  "theme": 3,
+  "quote": 11,
+  "tone": "complaint"
+ },
+ {
+  "theme": 4,
+  "quote": 1,
+  "tone": "praise"
+ },
+ {
+  "theme": 4,
+  "quote": 2,
+  "tone": "complaint"
+ },
+ {
+  "theme": 4,
+  "quote": 3,
+  "tone": "complaint"
+ },
+ {
+  "theme": 4,
+  "quote": 4,
+  "tone": "complaint"
+ },
+ {
+  "theme": 4,
+  "quote": 5,
+  "tone": "complaint"
+ },
+ {
+  "theme": 4,
+  "quote": 6,
+  "tone": "complaint"
+ },
+ {
+  "theme": 4,
+  "quote": 7,
+  "tone": "praise"
+ },
+ {
+  "theme": 4,
+  "quote": 8,
+  "tone": "neutral"
+ },
+ {
+  "theme": 4,
+  "quote": 9,
+  "tone": "praise"
+ },
+ {
+  "theme": 5,
+  "quote": 1,
+  "tone": "complaint"
+ },
+ {
+  "theme": 5,
+  "quote": 2,
+  "tone": "complaint"
+ },
+ {
+  "theme": 5,
+  "quote": 3,
+  "tone": "complaint"
+ },
+ {
+  "theme": 5,
+  "quote": 4,
+  "tone": "complaint"
+ },
+ {
+  "theme": 5,
+  "quote": 5,
+  "tone": "complaint"
+ },
+ {
+  "theme": 5,
+  "quote": 6,
+  "tone": "complaint"
+ },
+ {
+  "theme": 5,
+  "quote": 7,
+  "tone": "complaint"
+ },
+ {
+  "theme": 5,
+  "quote": 8,
+  "tone": "complaint"
+ },
+ {
+  "theme": 5,
+  "quote": 9,
+  "tone": "complaint"
+ },
+ {
+  "theme": 6,
+  "quote": 1,
+  "tone": "complaint"
+ },
+ {
+  "theme": 6,
+  "quote": 2,
+  "tone": "complaint"
+ },
+ {
+  "theme": 6,
+  "quote": 3,
+  "tone": "complaint"
+ },
+ {
+  "theme": 6,
+  "quote": 4,
+  "tone": "complaint"
+ },
+ {
+  "theme": 6,
+  "quote": 5,
+  "tone": "complaint"
+ },
+ {
+  "theme": 6,
+  "quote": 6,
+  "tone": "praise"
+ },
+ {
+  "theme": 6,
+  "quote": 7,
+  "tone": "complaint"
+ },
+ {
+  "theme": 6,
+  "quote": 8,
+  "tone": "complaint"
+ }
+]

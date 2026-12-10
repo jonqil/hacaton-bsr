@@ -1,0 +1,22 @@
+[
+ {
+  "premise": "P1",
+  "kind": "need",
+  "critical": 3
+ },
+ {
+  "premise": "P2",
+  "kind": "need",
+  "critical": 2
+ },
+ {
+  "premise": "P3",
+  "kind": "need",
+  "critical": 1
+ },
+ {
+  "premise": "P4",
+  "kind": "need",
+  "critical": 2
+ }
+]
