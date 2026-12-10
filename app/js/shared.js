@@ -39,7 +39,7 @@ export function summaryLine(ex) {
   const c = ex.summary.counts;
   const n = ex.summary.premises;
   const tail = c.nodata ? ` По ${c.nodata} нет данных.` : '';
-  return `Из ${n} ${plural(n, 'предпосылки', 'предпосылок', 'предпосылок')} видения держится ${c.confirmed}, под вопросом ${c.question}, расходится ${c.diverges}.${tail}`;
+  return `Из ${n} ${plural(n, 'предпосылки', 'предпосылок', 'предпосылок')} видения ${plural(c.confirmed, 'подтверждается', 'подтверждаются', 'подтверждаются')} ${c.confirmed}, под вопросом ${c.question}, расходится ${c.diverges}.${tail}`;
 }
 
 // Видение с подсвеченными опорами предпосылок. Опора — дословная подстрока видения.

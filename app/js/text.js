@@ -5,9 +5,13 @@ export function normText(s) {
 }
 
 // Ключ автора: один человек = один ключ, независимо от регистра, пробелов и ё/е.
+// Подписи площадок вместо имени: такие отзывы оставили разные люди, склеивать их нельзя.
+const ANONYMOUS = /^(анонимн(ый|ая|о)( пользователь| автор| клиент)?|аноним|гость|пользователь|без имени|имя скрыто|скрыто|anonymous( user)?|guest)$/;
+
+// Ключ автора для подсчёта людей; null — автор неизвестен, отзыв считается отдельным человеком.
 export function authorKey(s) {
   const k = normText(s).toLowerCase().replace(/ё/g, 'е');
-  return k === '' ? null : k;
+  return k === '' || ANONYMOUS.test(k) ? null : k;
 }
 
 export function plural(n, one, few, many) {

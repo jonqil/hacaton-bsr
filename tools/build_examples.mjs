@@ -11,7 +11,22 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BEYOND_NOTE, KINDS, STATUSES, attachChecks, attachHypotheses, attachOutside, attachThemeCompetitors, attachThemeTone, attachTargetVision, attachThemeHypotheses, beyondNote, buildExample, premiseStatus, recommend, wordsBeyondVision } from '../app/js/premises.js';
 import { zoneCounts } from '../app/js/zones.js';
-import { normText } from '../app/js/text.js';
+import { authorKey, normText } from '../app/js/text.js';
+
+// Сохранённый разбор хранит число людей, посчитанное при разборе. Раньше подписи вместо имени
+// («Анонимный пользователь», «Гость») склеивались в одного человека. Полного списка упоминаний в run.json нет,
+// поэтому поправка — по отмеченным упоминаниям: каждый анонимный отзыв сверх первого с той же подписью — ещё человек.
+const anonymousExtra = (run) => {
+  const by = new Map();
+  const marks = [...run.premises.flatMap((p) => [...(p.confirms ?? []), ...(p.contradicts ?? [])]), ...(run.outside ?? []).flatMap((t) => t.items ?? [])];
+  for (const m of marks) {
+    const raw = normText(m.author ?? '').toLowerCase().replace(/ё/g, 'е');
+    if (!raw || authorKey(m.author) !== null) continue;
+    if (!by.has(raw)) by.set(raw, new Set());
+    by.get(raw).add(m.mention);
+  }
+  return [...by.values()].reduce((n, ids) => n + ids.size - 1, 0);
+};
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'app', 'demo', 'radar');
@@ -75,7 +90,7 @@ for (const s of SETS) {
     // Замечания о словах не из видения пересчитываются действующей проверкой.
     const beyond = premisesNow.map((p) => [p.text, wordsBeyondVision(p.text, run.vision, run.title)]).filter(([, w]) => w.length).map(([t, w]) => beyondNote(t, w));
     const problemsNow = [...run.problems.filter((t) => !t.startsWith(BEYOND_NOTE)), ...beyond];
-    const current = { ...run, premises: premisesNow, recommendations: recommend(premisesNow), summary: { ...run.summary, counts, outside: (run.outside ?? []).length }, problems: problemsNow, hypotheses: [], outside: run.outside ?? [] };
+    const current = { ...run, premises: premisesNow, recommendations: recommend(premisesNow), summary: { ...run.summary, people: run.summary.people + anonymousExtra(run), counts, outside: (run.outside ?? []).length }, problems: problemsNow, hypotheses: [], outside: run.outside ?? [] };
     const ready = withExtras(attachThemeHypotheses(attachHypotheses(current, read('hypotheses.json', [])), read('theme_hypotheses.json', [])), read, s);
     writeFileSync(join(out, `${s.id}.json`), JSON.stringify(published(ready)));
     index.push({ id: run.id, title: run.title, premises: run.summary.premises, mentions: run.summary.mentions, competitors: run.summary.competitors, counts, zones: zoneCounts(ready) });

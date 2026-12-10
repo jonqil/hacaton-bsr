@@ -674,7 +674,7 @@ body:has(.tour) .tour-launch { display: none; }
 /* Левая панель: видение и предпосылки разделены линией. */
 .zones #premises-label { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 6px; }
 
-/* ============ Тема «Радар видения»: светлая нейтральная гамма, Inter Variable (решение пользователя 10.12).
+/* ============ Тема «Радар Видения»: светлая нейтральная гамма, Inter Variable (решение пользователя 10.12).
    Меняет только цвета, шрифт и размеры текста — блоки и их расположение те же. ============ */
 @font-face {
   font-family: 'Inter Variable';

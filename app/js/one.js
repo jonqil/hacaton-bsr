@@ -43,7 +43,7 @@ const ORBIT = 286;
 const VB_WIDE = [0, 0, 1000, 640];
 const VB_TIGHT = [205, 25, 590, 590];
 const VB_ZONES = [165, -35, 670, 670]; // радар с кольцами — с полями вокруг
-const HOLD = { confirmed: 'держится', question: 'под вопросом', diverges: 'расходится', nodata: 'нет данных' };
+const HOLD = { confirmed: 'подтверждается', question: 'под вопросом', diverges: 'расходится', nodata: 'нет данных' };
 const ROLES = { vision: 'видение', mentions: 'упоминания', competitors: 'конкуренты' };
 const WORDS = {
   premises: ['предпосылка', 'предпосылки', 'предпосылок'],
@@ -85,7 +85,7 @@ function viewStart() {
   return `
     <section class="start">
       <div class="hero">
-      <h1>Радар видения</h1>
+      <h1>Радар Видения</h1>
       <p class="lead">Сверяет стратегическое видение продукта с голосом клиентов и рынком и предлагает скорректированное видение продукта</p>
       <form class="composer" data-form novalidate>
         <textarea data-f="vision" rows="2" aria-label="Название продукта и его видение" placeholder="Напишите название продукта и его видение">${esc(state.form.vision)}</textarea>
@@ -714,7 +714,7 @@ function zonesHeadline(ex) {
   const c = zoneCounts(ex);
   const part = (n, cls, word) => (n ? `<span class="accent ${cls}">${n}</span> ${word}` : '');
   return [part(c.change, 'diverges', 'поменять'), part(c.out, 'out', 'добавить'), part(c.check, 'nodata', 'проверить')].filter(Boolean).join(' · ')
-    || `<span class="accent confirmed">Все ${ex.premises.length}</span> ${plural(ex.premises.length, 'держится', 'держатся', 'держатся')}`;
+    || `<span class="accent confirmed">Все ${ex.premises.length}</span> ${plural(ex.premises.length, 'подтверждается', 'подтверждаются', 'подтверждаются')}`;
 }
 
 function settleZones(ex) {
@@ -1157,7 +1157,7 @@ function headline(ex) {
   // Без расхождений заголовок называет самую большую группу: без данных или под вопросом.
   if (c.nodata > c.question) return `<span class="accent nodata">${c.nodata} из ${n}</span> без данных`;
   if (c.question) return `<span class="accent question">${c.question} из ${n}</span> под вопросом`;
-  return `<span class="accent confirmed">Все ${n}</span> ${plural(n, 'держится', 'держатся', 'держатся')}`;
+  return `<span class="accent confirmed">Все ${n}</span> ${plural(n, 'подтверждается', 'подтверждаются', 'подтверждаются')}`;
 }
 
 function defaultTab(p) {
@@ -1593,7 +1593,7 @@ document.addEventListener('click', (ev) => {
 const SEG_TITLE = {
   out: { '1,1': 'Срочно догонять', '-1,1': 'Боль, которую можно закрыть первыми', '1,-1': 'Обязательный минимум — стоит вписать в видение', '-1,-1': 'Сильная сторона, которой нет в видении' },
   change: { '1,1': 'Исправлять в первую очередь: у конкурентов это есть', '-1,1': 'Исправить то, что обещано в видении', '1,-1': 'Довести до уровня конкурентов', '-1,-1': 'Довести — и это станет отличием продукта' },
-  in: { '1,1': 'Проверить: данных мало или есть жалобы', '-1,1': 'Проверить: данных мало или есть жалобы', '1,-1': 'Обязательный минимум — держать', '-1,-1': 'Отличие продукта' },
+  in: { '1,1': 'Проверить: данных мало или есть жалобы', '-1,1': 'Проверить: данных мало или есть жалобы', '1,-1': 'Обязательный минимум — сохранить', '-1,-1': 'Отличие продукта' },
 };
 function segmentAt(ev) {
   const m = $('radar')?.getScreenCTM();

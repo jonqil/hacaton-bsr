@@ -49,6 +49,10 @@ test('Текст: ключ автора, даты, формы слов', () => {
   assert.equal(authorKey('  ИРИНА  К. '), authorKey('Ирина К.'));
   assert.equal(authorKey('Семён П.'), authorKey('Семен П.'));
   assert.equal(authorKey('   '), null);
+  // Подписи вместо имени — разные люди: ключа нет, каждый отзыв считается отдельно.
+  for (const anon of ['Анонимный пользователь', 'Анонимно', 'Гость', 'Пользователь', 'Аноним', 'Anonymous']) assert.equal(authorKey(anon), null, anon);
+  assert.notEqual(authorKey('Аноним7115329'), null);
+  assert.notEqual(authorKey('user-512925878121'), null);
   assert.equal(normDate('05.11.2026'), '2026-11-05');
   assert.equal(normDate('2026-11-05T10:00'), '2026-11-05');
   assert.equal(normDate('вчера'), '');
