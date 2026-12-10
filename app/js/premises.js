@@ -670,7 +670,7 @@ export function exampleToText(ex) {
     lines.push('');
   }
   if ((ex.outside ?? []).length) {
-    lines.push('ВНЕ ВИДЕНИЯ — клиенты об этом говорят, видение молчит (названия тем — трактовка модели):');
+    lines.push('ВНЕ ВИДЕНИЯ — клиенты об этом говорят, а в видении этого нет (названия тем — трактовка модели):');
     for (const t of ex.outside) {
       lines.push(`  ${t.title} — ${t.people} ${plural(t.people, 'человек', 'человека', 'человек')}`);
       if (t.hypothesis) lines.push(`    Гипотеза (трактовка модели): ${t.hypothesis.text}`, `    Что сделать: ${t.hypothesis.action}`, `    Как проверить: ${t.hypothesis.test}`);
