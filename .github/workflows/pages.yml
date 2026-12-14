@@ -27,17 +27,24 @@ jobs:
           node-version: 22
       - run: npm test
 
-  deploy:
+  # Архив сайта собирается отдельным заданием, выкладка — следующим: если загрузить и выложить в одном задании,
+  # поиск только что загруженного архива иногда возвращает пусто (actions/deploy-pages#451).
+  build:
     needs: test
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v5
         with:
           path: app
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
