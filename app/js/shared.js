@@ -21,6 +21,13 @@ export async function loadIndex() {
   return Array.isArray(list) ? list : [];
 }
 
+// Сводка по всем готовым разборам (tools/build_examples.mjs → portfolio.json).
+export async function loadPortfolio() {
+  const res = await fetch('demo/radar/portfolio.json');
+  if (!res.ok) throw new Error(`ответ ${res.status}`);
+  return res.json();
+}
+
 export async function loadExample(id) {
   const res = await fetch(`demo/radar/${encodeURIComponent(id)}.json`);
   if (!res.ok) throw new Error(`ответ ${res.status}`);

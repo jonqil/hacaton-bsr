@@ -178,7 +178,7 @@ test('Готовые примеры: в предпосылках нет слов
   const dir = new URL('../app/demo/radar/', import.meta.url);
   let checked = 0;
   const bad = [];
-  for (const f of readdirSync(dir).filter((x) => x !== 'index.json')) {
+  for (const f of readdirSync(dir).filter((x) => x !== 'index.json' && x !== 'portfolio.json')) {
     const ex = JSON.parse(readFileSync(new URL(f, dir), 'utf8'));
     for (const p of ex.premises) {
       const extra = wordsBeyondVision(p.text, ex.vision, ex.title);

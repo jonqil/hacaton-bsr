@@ -70,6 +70,12 @@ const SCHEMA = {
       targetVision: { type: 'array', items: { type: 'object', required: ['kind', 'premise', 'theme', 'anchor', 'text', 'claim'], additionalProperties: false, properties: { kind: { type: 'string', enum: ['change', 'add', 'merge', 'link'] }, premise: str, theme: { type: 'integer' }, anchor: str, text: str, claim: str } } },
     },
   },
+  commonThemes: {
+    type: 'object', required: ['groups'], additionalProperties: false,
+    properties: {
+      groups: { type: 'array', items: { type: 'object', required: ['title', 'members'], additionalProperties: false, properties: { title: str, members: { type: 'array', items: { type: 'integer' } } } } },
+    },
+  },
   themeTone: {
     type: 'object', required: ['themeTone'], additionalProperties: false,
     properties: {
@@ -336,6 +342,20 @@ export async function askThemeTone(example, { ask, signal } = {}) {
   ].join('\n\n');
   const res = await ask({ system: SYSTEM, signal, prompt, schema: SCHEMA.themeTone });
   return { raw: res.data.themeTone ?? [], model: res.model };
+}
+
+// Общие темы вне видения у разных продуктов (сводка на главной). themes — [{ n, product, theme, people }].
+// Ответ модели проверяет сборка примеров (commonThemes в app/js/portfolio.js).
+export async function askCommonThemes(themes, { ask, signal } = {}) {
+  if (!themes.length) return { raw: [], model: '' };
+  const prompt = [
+    'Ниже темы, о которых говорят клиенты разных продуктов и которых нет в видении этих продуктов. У каждой темы номер.',
+    themes.map((t) => `[${t.n}] ${t.product} — ${t.theme} (${t.people} чел.)`).join('\n'),
+    'Объедини в группы темы разных продуктов, которые говорят об одном и том же исходе для клиента. title — название группы, 2–5 слов, по возможности из слов самих тем. members — номера тем группы.',
+    'В группе — темы минимум двух разных продуктов. Тему без пары у другого продукта не включай никуда. Каждая тема — не больше чем в одной группе. Не объединяй темы только по общему слову, если для клиента это разное.',
+  ].join('\n\n');
+  const res = await ask({ system: SYSTEM, signal, prompt, schema: SCHEMA.commonThemes });
+  return { raw: res.data.groups ?? [], model: res.model };
 }
 
 // Как проверить предпосылки, по которым упоминаний мало: способ и вопрос клиентам.

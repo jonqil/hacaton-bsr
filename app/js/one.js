@@ -3,15 +3,16 @@
 // вокруг радара, цитаты летят к предпосылкам и двигают их по кольцам. Положение точки во время
 // сборки считает то же правило статуса, что и в ядре (statusByMentions); итог берётся из разбора.
 
-import { cancelJob, elapsed, engineLine, engineReady, engineStatus, readFileText, startJob, watchJob } from './engine.js';
+import { cancelJob, engineLine, engineReady, engineStatus, readFileText, startJob, watchJob } from './engine.js';
 import { CRITICAL_TITLE, KINDS, KIND_TITLE, measure, statusByMentions, zoneOf } from './premises.js';
 import { ZONE_R, ZONE_TITLE, layoutZones, zoneCounts, zoneItems } from './zones.js';
 import { HOME_STEPS, STEPS as DESK_STEPS, endNarrate, narrate, startTour, stopTour } from './tour.js';
+import { IMPORTANCE_TITLE, dynamicsOf, editsOrder, platformsOf, premiseThen, themeThen } from './signal.js';
 
 const query = new URLSearchParams(location.search);
 import {
-  STATUS_TITLE, STATUSES, byHeat, downloadText, esc, evidenceMeta, howObtained, loadExample, loadIndex,
-  markedVision, mentionsWord, normText, plural, recOf, reducedMotion, snippet,
+  STATUS_TITLE, STATUSES, byHeat, downloadText, esc, evidenceMeta, howObtained, loadExample, loadIndex, loadPortfolio,
+  markedVision, mentionsWord, normText, plural, recOf, reducedMotion, ruDate, snippet,
 } from './shared.js';
 
 const app = document.getElementById('app');
@@ -102,6 +103,7 @@ function viewStart() {
       </form>
       </div>
       <button type="button" class="tour-launch" data-act="home-tour" title="Показать по шагам, как устроен сервис">Тур по сервису</button>
+      ${state.portfolio?.products?.length ? `<button type="button" class="port-launch" data-act="portfolio" title="Где видение дальше всего от клиентов и какие темы общие у разных продуктов">Сводка по ${state.portfolio.products.length} продуктам</button>` : ''}
       <div class="examples-block" id="examples">
         <div class="examples" aria-label="Готовые разборы">${examples}</div>
       </div>
@@ -880,7 +882,7 @@ function storyOf(ex) {
     vision: { target: () => $('vision'), title: 'Читаю видение', text: 'Выделяю утверждения о клиенте — по одному на каждую мысль видения. Слова, которых в видении нет, находит код.' },
     mentions: { target: () => $('corner-src'), side: 'right', title: 'Ищу, что говорят клиенты', text: `${ex.summary.mentions} ${plural(ex.summary.mentions, 'отзыв', 'отзыва', 'отзывов')} с площадок: ${src.map(([n, k]) => `${esc(n)} — ${k}`).join(', ')}. Цитата берётся из отзыва дословно; несколько отзывов одного человека считаются за один.` },
     change: { target: () => $('radar')?.querySelector('.zring.change'), round: true, title: 'Сверяю с видением', text: change ? `Там, где клиенты говорят не так, как в видении, утверждение уходит в кольцо «Надо поменять» — таких ${change}.` : 'Клиенты нигде не спорят с видением — все утверждения остаются в центре.' },
-    out: { target: () => $('radar')?.querySelector('.zring.out'), round: true, title: 'Ищу, чего нет в видении', text: out ? `Клиенты говорят о ${out} ${plural(out, 'теме', 'темах', 'темах')}, которых нет в стратегии. Тема показывается, только если о ней говорят минимум три человека.` : 'Тем, которых нет в видении, не нашлось.' },
+    out: { target: () => $('radar')?.querySelector('.zring.out'), round: true, title: 'Ищу, чего нет в видении', text: out ? `Клиенты говорят о ${out} ${plural(out, 'теме', 'темах', 'темах')}, которых нет в видении. Тема показывается, только если о ней говорят минимум три человека.` : 'Тем, которых нет в видении, не нашлось.' },
     rivals: { target: () => $('corner-riv'), side: 'left', title: 'Сверяю с конкурентами', text: names.length ? `Предложения ${names.join(', ')} — со страниц самих компаний или банковских порталов. Тема, которая у них есть, встаёт на правую половину радара.` : 'Предложения конкурентов не найдены.' },
   };
 }
@@ -999,22 +1001,58 @@ const rivalChip = (list) => (list.length ? `<p class="riv-line" title="Тема 
 const rivalsHtml = (list) => (list.length ? `<p class="basis-line"><b>У конкурентов:</b></p><ul class="riv-list">${list.map((k) => `<li>${esc(k.name)}${k.product ? ` — ${esc(k.product)}` : ''}: ${esc(k.quote ? `«${k.quote}»` : (k.note || k.offer))} <a href="${esc(k.url)}" target="_blank" rel="noopener noreferrer">страница ↗</a></li>`).join('')}</ul>` : '');
 
 // Правая панель нового радара: те же группы и цвета, что кольца. Сначала то, что требует действия.
+// Сила сигнала на карточке: сколько людей из всех в разборе и с какого числа площадок.
+function strengthText(people, list, total) {
+  if (!people) return 'отзывов нет';
+  const k = platformsOf(list);
+  return `${people} из ${total} ${plural(total, 'человека', 'человек', 'человек')} · ${k} ${plural(k, 'площадка', 'площадки', 'площадок')}`;
+}
+// Строка динамики: что показала бы та же сверка полгода назад — по датам отзывов.
+function thenLine(dyn, p, t) {
+  if (!dyn.ok) return '';
+  const tip = `Сравнение по датам отзывов: та же сверка по отзывам, написанным до ${ruDate(dyn.cutDate)}`;
+  if (p) {
+    const was = premiseThen(p, dyn.cut);
+    const text = was === p.status ? 'полгода назад — так же' : `полгода назад — ${STATUS_TITLE[was].toLowerCase()} <i>→</i> сейчас — ${STATUS_TITLE[p.status].toLowerCase()}`;
+    return `<p class="then${was === p.status ? '' : ' moved'}" title="${esc(tip)}">${text}</p>`;
+  }
+  const was = themeThen(t, dyn.cut);
+  const text = was.shown ? `полгода назад — ${peopleWord(was.people)}` : 'новая: полгода назад о ней писали меньше трёх человек';
+  return `<p class="then${was.shown ? '' : ' moved'}" title="${esc(tip)}">${text}</p>`;
+}
+function dynamicsNote(dyn) {
+  if (dyn.ok) return `<p class="dyn-note">Строка «полгода назад» — та же сверка по отзывам, написанным до ${ruDate(dyn.cutDate)}.</p>`;
+  if (dyn.reason === 'fewold') return `<p class="dyn-note">Динамики нет: отзывов старше полугода мало (${peopleWord(dyn.before)}) — сравнивать не с чем.</p>`;
+  if (dyn.reason === 'fewnew') return `<p class="dyn-note warn">Свежих отзывов за полгода мало (${peopleWord(dyn.after)}): радар описывает прошлое.</p>`;
+  return '';
+}
+const importanceTag = (level, title) => (level === 3 ? `<span class="imp" title="${esc(title)}">важно</span>` : '');
+
 function zonesOverviewHtml(ex) {
   const items = new Map(zoneItems(ex).map((it) => [it.key, it]));
+  const total = ex.summary.people ?? 0;
+  const dyn = dynamicsOf(ex);
+  const order = editsOrder(ex);
+  const rankOf = new Map(order.map((o, i) => [o.key, i]));
+  const levelOf = new Map(order.map((o) => [o.key, o.importance]));
   const zb = (it) => `<span class="zb z-${it.zone}${it.checked ? '' : ' unchecked'}">${esc(it.label)}</span>`;
-  const card = (it, { cls = '', top, name = '', title, label, action, body, rivals = [] }) => `
+  const card = (it, { cls = '', top, name = '', title, label, action, body, rivals = [], then = '', imp = '' }) => `
       <article class="weak ${cls}" data-focus="${esc(it.key)}">
-        <p class="weak-top">${zb(it)}${name ? `<span class="weak-name">${esc(name)}</span>` : ''}<span class="weak-n">${top}</span></p>
+        <p class="weak-top">${zb(it)}${imp}${name ? `<span class="weak-name">${esc(name)}</span>` : ''}<span class="weak-n">${top}</span></p>
+        ${then}
         <h3>${esc(title)}</h3>
         <p class="do"><b>${label}</b>${esc(action)}</p>
         ${rivalChip(rivals)}
       </article>`;
   const said = (n) => (n ? `${n} ${plural(n, 'отзыв', 'отзыва', 'отзывов')}` : 'отзывов нет');
+  const premImp = (p) => importanceTag(p.critical, 'Важность для видения — оценка модели');
 
   const change = ex.premises.filter((p) => zoneOf(p.status) === 'change').map((p) => ({ p, it: items.get(`p:${p.id}`), h: hypothesisOf(ex, p) }))
-    .sort((a, b) => b.it.people - a.it.people)
+    .sort((a, b) => (rankOf.get(a.it.key) ?? 99) - (rankOf.get(b.it.key) ?? 99))
     .map(({ p, it, h }) => card(it, {
-      top: said(it.people),
+      top: strengthText(it.people, [...p.confirms, ...p.contradicts], total),
+      then: thenLine(dyn, p),
+      imp: premImp(p),
       title: h?.text ?? p.text,
       label: 'Что поменять',
       rivals: p.competitors,
@@ -1026,9 +1064,13 @@ function zonesOverviewHtml(ex) {
         <button class="more" data-p="${esc(p.id)}">Все цитаты →</button>`,
     }) + '').join('');
 
-  const out = themesOf(ex).map((t, j) => ({ t, it: items.get(`out:${j}`) })).map(({ t, it }) => card(it, {
+  const out = themesOf(ex).map((t, j) => ({ t, it: items.get(`out:${j}`) }))
+    .sort((a, b) => (rankOf.get(a.it.key) ?? 99) - (rankOf.get(b.it.key) ?? 99))
+    .map(({ t, it }) => card(it, {
     cls: 'out',
-    top: said(t.people),
+    top: strengthText(t.people, t.items, total),
+    then: thenLine(dyn, null, t),
+    imp: importanceTag(levelOf.get(it.key), 'О теме пишут не меньше 10% людей разбора и не меньше 10 человек'),
     title: t.hypothesis?.text ?? t.title,
     label: 'Что добавить',
     rivals: t.competitors ?? [],
@@ -1038,8 +1080,12 @@ function zonesOverviewHtml(ex) {
         ${rivalsHtml(t.competitors ?? [])}`,
   })).join('');
 
-  const check = ex.premises.filter((p) => p.status === 'nodata').map((p) => ({ p, it: items.get(`p:${p.id}`) })).map(({ p, it }) => card(it, {
+  // Без данных: сначала важное для видения — его стоит проверить первым.
+  const check = ex.premises.filter((p) => p.status === 'nodata').map((p) => ({ p, it: items.get(`p:${p.id}`) }))
+    .sort((a, b) => (b.p.critical ?? 2) - (a.p.critical ?? 2))
+    .map(({ p, it }) => card(it, {
     cls: 'check',
+    imp: premImp(p),
     top: it.people ? `${said(it.people)} — мало` : 'отзывов нет',
     title: p.text,
     label: 'Как проверить',
@@ -1053,7 +1099,9 @@ function zonesOverviewHtml(ex) {
 
   const keep = ex.premises.filter((p) => p.status === 'confirmed');
   const keepRows = keep.map((p) => ({ p, it: items.get(`p:${p.id}`) })).map(({ p, it }) => card(it, {
-    top: said(it.people),
+    top: strengthText(it.people, [...p.confirms, ...p.contradicts], total),
+    then: thenLine(dyn, p),
+    imp: premImp(p),
     title: p.text,
     label: 'Что сделать',
     rivals: p.competitors,
@@ -1066,11 +1114,22 @@ function zonesOverviewHtml(ex) {
   const active = tabs.find(([k, , n]) => k === state.ztab && n) ?? null;
   state.ztab = active ? active[0] : null;
   const shown = (active ? [active] : tabs).map(([, , , body]) => body).join('');
+  // С чего начать: три главные правки — важность × слабость опоры (поменять или добавить).
+  const why = (o) => {
+    const imp = IMPORTANCE_TITLE[o.importance];
+    if (o.kind === 'theme') return `пишут ${o.people} из ${ex.summary.people} человек · в видении нет`;
+    return `${imp} · ${o.status === 'diverges' ? 'клиенты оспаривают' : 'мнения клиентов разделились'}`;
+  };
+  const titleOf = (o) => (o.kind === 'theme' ? (themesOf(ex)[Number(o.id)].hypothesis?.text ?? themesOf(ex)[Number(o.id)].title) : (hypothesisOf(ex, premise(o.id))?.text ?? premise(o.id).text));
+  const first = active ? '' : order.slice(0, 3).map((o) => `
+        <li data-focus="${esc(o.key)}">${zb(items.get(o.key))}<span><b>${esc(titleOf(o))}</b><small>${esc(why(o))}</small></span></li>`).join('');
+  const firstBlock = first ? `<section class="first3"><h3>С чего начать</h3><ol>${first}</ol><p class="fine">Порядок: важность × слабость опоры. Важность утверждения видения оценивает модель, у темы вне видения — сколько людей о ней пишет.</p></section>` : '';
   const tabBar = tabs.map(([k, title, n]) => `<button data-ztab="${k}" aria-pressed="${k === state.ztab}" aria-selected="${k === state.ztab}"${n ? '' : ' disabled'}><i class="tdot t-${k}"></i>${title} <b>${n}</b></button>`).join('');
   return `
     <div class="insp-head"><h2 class="over-title">Гипотезы</h2><span class="head-acts"><button class="back" data-act="home">← Новый разбор</button></span></div>
     <div class="ev-tabs ztabs" role="group" aria-label="Фильтр по категориям">${tabBar}</div>
     <div class="insp-scroll over">
+      ${firstBlock}${dynamicsNote(dyn)}
       <section>${shown || '<p class="none">Гипотез нет.</p>'}</section>
       <button class="more" data-act="download">Скачать текстом</button>
     </div>`;
@@ -1088,8 +1147,9 @@ function setupLive() {
   app.innerHTML = sceneHtml(esc(normText(state.own.vision)), true);
   $('desk').classList.add('waiting');
   $('headline').innerHTML = esc(state.own.product || 'Разбор идёт');
-  // Ход разбора — в карточке под радаром: время и «Остановить» там же, верхней полосы нет.
-  $('ticker').insertAdjacentHTML('beforebegin', '<p class="live-meta"><span id="live-clock">0:00</span><button type="button" class="live-stop" data-act="cancel">Остановить</button></p>');
+  // Ход разбора — в карточке под радаром; «Остановить» — справа в строке хода, без таймера:
+  // карточка той же высоты, что и после разбора.
+  $('ticker').insertAdjacentHTML('beforebegin', '<button type="button" class="live-stop" data-act="cancel">Остановить</button>');
   $('ticker').textContent = 'читаю видение';
   barTitle.textContent = '';
   barActs.innerHTML = '';
@@ -1106,7 +1166,6 @@ const STEP_WORDS = ['читаю видение', 'ищу, что говорят 
 function showLive(job) {
   const desk = $('desk');
   if (!desk || state.phase !== 'waiting') return;
-  $('live-clock').textContent = elapsed(job);
   if (job.partial?.product) $('headline').innerHTML = esc(job.partial.product);
   const premises = job.partial?.premises ?? [];
   if (premises.length && !$('blips').children.length) {
@@ -1417,8 +1476,24 @@ function outsideHtml(ex, open = -1) {
     </div>`;
 }
 
+// Сводка по всем готовым разборам: где видение дальше всего от клиентов и общие темы вне видения.
+function portfolioHtml(pf) {
+  const rows = pf.products.map((e) => `
+        <li><button class="port-row" data-ex="${esc(e.id)}"><b>${esc(e.title)}</b>${statusBar(e.zones)}<span>${e.edits} из ${e.all}</span></button></li>`).join('');
+  const common = pf.common.map((g) => `
+        <li><p class="cg-top"><b>${esc(g.title)}</b><span>${g.products} ${plural(g.products, 'продукт', 'продукта', 'продуктов')} · ${peopleWord(g.people)}</span></p>
+          <p class="cg-items">${g.items.map((t) => `<button data-ex="${esc(t.id)}">${esc(t.product)}</button> — ${esc(t.theme)} (${t.people})`).join('<br>')}</p></li>`).join('');
+  return `${sheetHead(`Сводка по ${pf.products.length} продуктам`)}
+    <div class="sheet-body">
+      <p class="sheet-lead">Где видение дальше всего от клиентов и о чём клиенты разных продуктов говорят одно и то же, а в видениях этого нет.</p>
+      <section><h3>Дальше всего от клиентов <span>поменять или добавить</span></h3><ol class="port">${rows}</ol></section>
+      ${common ? `<section><h3>Общие темы вне видения <span>${pf.common.length}</span></h3><ul class="common">${common}</ul></section>` : ''}
+      <details class="how"><summary>Как получено</summary><p>Доля — сколько тем радара продукта надо поменять или добавить, из всех его тем; считает программа. Общие темы — группы тем вне видения разных продуктов: группы предложила модель, это трактовка. Программа оставила группу, только если в ней темы минимум двух продуктов и каждая тема есть в разборе своего продукта. Люди в группе — сумма по продуктам.</p></details>
+    </div>`;
+}
+
 function openSheet(kind, open) {
-  sheet.innerHTML = kind === 'recs' ? recsHtml(state.ex) : kind === 'outside' ? outsideHtml(state.ex, open) : sourcesHtml(state.ex);
+  sheet.innerHTML = kind === 'portfolio' ? portfolioHtml(state.portfolio) : kind === 'recs' ? recsHtml(state.ex) : kind === 'outside' ? outsideHtml(state.ex, open) : sourcesHtml(state.ex);
   if (!sheet.open) sheet.showModal();
 }
 
@@ -1538,7 +1613,7 @@ document.addEventListener('click', (ev) => {
   const t = ev.target;
   if (t === sheet) { sheet.close(); return; }
   const ex = t.closest('[data-ex]');
-  if (ex) { openExample(ex.dataset.ex); return; }
+  if (ex) { if (sheet.open) sheet.close(); openExample(ex.dataset.ex); return; }
   const role = t.closest('[data-role]');
   if (role) {
     const f = state.form.files[Number(role.dataset.role)];
@@ -1565,6 +1640,7 @@ document.addEventListener('click', (ev) => {
   if (act === 'replay' && state.ex) { build(state.ex); return; }
   if (act === 'cancel' && state.jobId) { cancelJob(state.jobId).catch(() => {}); return; }
   if (act === 'recs' || act === 'sources' || act === 'outside') { openSheet(act); return; }
+  if (act === 'portfolio' && state.portfolio) { openSheet('portfolio'); return; }
   // «Конкуренты ↗» — тот же лист, что у «Отзывы клиентов ↗», сразу на разделе конкурентов.
   if (act === 'rivals') { openSheet('sources'); $('sheet-rivals')?.scrollIntoView({ block: 'start' }); return; }
   if (act === 'close') { sheet.close(); return; }
@@ -1736,6 +1812,10 @@ app.innerHTML = viewStart();
 loadIndex().then((list) => {
   state.index = list;
   if (state.view === 'start') { app.innerHTML = viewStart(); if (!query.get('ex')) maybeHomeTour(); }
+}).catch(() => {});
+loadPortfolio().then((pf) => {
+  state.portfolio = pf;
+  if (state.view === 'start' && !document.querySelector('.tour')) app.innerHTML = viewStart();
 }).catch(() => {});
 engineStatus().then(showEngine);
 

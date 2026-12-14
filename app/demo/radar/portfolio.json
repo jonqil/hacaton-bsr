@@ -1,0 +1,534 @@
+{
+ "products": [
+  {
+   "id": "deposits",
+   "title": "Вклады и накопительные счета",
+   "zones": {
+    "change": 2,
+    "out": 6,
+    "check": 1,
+    "keep": 2
+   },
+   "edits": 8,
+   "all": 11,
+   "share": 0.727
+  },
+  {
+   "id": "debitcards",
+   "title": "Дебетовые карты",
+   "zones": {
+    "change": 2,
+    "out": 6,
+    "check": 1,
+    "keep": 2
+   },
+   "edits": 8,
+   "all": 11,
+   "share": 0.727
+  },
+  {
+   "id": "creditcards",
+   "title": "Кредитные карты",
+   "zones": {
+    "change": 2,
+    "out": 6,
+    "check": 1,
+    "keep": 2
+   },
+   "edits": 8,
+   "all": 11,
+   "share": 0.727
+  },
+  {
+   "id": "credit",
+   "title": "Потреб кредитование",
+   "zones": {
+    "change": 1,
+    "out": 6,
+    "check": 2,
+    "keep": 1
+   },
+   "edits": 7,
+   "all": 10,
+   "share": 0.7
+  },
+  {
+   "id": "okko",
+   "title": "ОККО",
+   "zones": {
+    "change": 1,
+    "out": 5,
+    "check": 1,
+    "keep": 2
+   },
+   "edits": 6,
+   "all": 9,
+   "share": 0.667
+  },
+  {
+   "id": "sberpay",
+   "title": "SberPay",
+   "zones": {
+    "change": 1,
+    "out": 6,
+    "check": 2,
+    "keep": 2
+   },
+   "edits": 7,
+   "all": 11,
+   "share": 0.636
+  },
+  {
+   "id": "salutetv",
+   "title": "Salute TV и TV приставка",
+   "zones": {
+    "change": 1,
+    "out": 4,
+    "check": 3,
+    "keep": 0
+   },
+   "edits": 5,
+   "all": 8,
+   "share": 0.625
+  },
+  {
+   "id": "brokerage",
+   "title": "Брокеридж",
+   "zones": {
+    "change": 2,
+    "out": 4,
+    "check": 4,
+    "keep": 0
+   },
+   "edits": 6,
+   "all": 10,
+   "share": 0.6
+  },
+  {
+   "id": "salute",
+   "title": "ИИ-помощник на умных устройствах",
+   "zones": {
+    "change": 1,
+    "out": 3,
+    "check": 3,
+    "keep": 0
+   },
+   "edits": 4,
+   "all": 7,
+   "share": 0.571
+  },
+  {
+   "id": "school21",
+   "title": "Школа 21",
+   "zones": {
+    "change": 0,
+    "out": 5,
+    "check": 2,
+    "keep": 2
+   },
+   "edits": 5,
+   "all": 9,
+   "share": 0.556
+  },
+  {
+   "id": "mortgage",
+   "title": "Ипотека",
+   "zones": {
+    "change": 0,
+    "out": 6,
+    "check": 4,
+    "keep": 2
+   },
+   "edits": 6,
+   "all": 12,
+   "share": 0.5
+  },
+  {
+   "id": "invest",
+   "title": "Инвестиции",
+   "zones": {
+    "change": 1,
+    "out": 3,
+    "check": 4,
+    "keep": 0
+   },
+   "edits": 4,
+   "all": 8,
+   "share": 0.5
+  },
+  {
+   "id": "pfm",
+   "title": "PFM",
+   "zones": {
+    "change": 1,
+    "out": 3,
+    "check": 4,
+    "keep": 1
+   },
+   "edits": 4,
+   "all": 9,
+   "share": 0.444
+  },
+  {
+   "id": "sberhealth",
+   "title": "СберЗдоровье",
+   "zones": {
+    "change": 0,
+    "out": 3,
+    "check": 3,
+    "keep": 2
+   },
+   "edits": 3,
+   "all": 8,
+   "share": 0.375
+  },
+  {
+   "id": "sberprime",
+   "title": "СберПрайм",
+   "zones": {
+    "change": 0,
+    "out": 2,
+    "check": 2,
+    "keep": 3
+   },
+   "edits": 2,
+   "all": 7,
+   "share": 0.286
+  }
+ ],
+ "common": [
+  {
+   "title": "Сбои и стабильность работы",
+   "products": 5,
+   "people": 22,
+   "items": [
+    {
+     "id": "okko",
+     "product": "ОККО",
+     "theme": "Стабильность воспроизведения",
+     "people": 4
+    },
+    {
+     "id": "sberpay",
+     "product": "SberPay",
+     "theme": "Сбои и стабильность работы",
+     "people": 6
+    },
+    {
+     "id": "brokerage",
+     "product": "Брокеридж",
+     "theme": "Стабильность и обновления приложения",
+     "people": 3
+    },
+    {
+     "id": "invest",
+     "product": "Инвестиции",
+     "theme": "Сбои и обновления приложения",
+     "people": 3
+    },
+    {
+     "id": "salutetv",
+     "product": "Salute TV и TV приставка",
+     "theme": "Стабильность программного обеспечения",
+     "people": 6
+    }
+   ]
+  },
+  {
+   "title": "Работа техподдержки и консультантов",
+   "products": 4,
+   "people": 50,
+   "items": [
+    {
+     "id": "deposits",
+     "product": "Вклады и накопительные счета",
+     "theme": "Консультации сотрудников банка",
+     "people": 38
+    },
+    {
+     "id": "sberpay",
+     "product": "SberPay",
+     "theme": "Работа техподдержки",
+     "people": 5
+    },
+    {
+     "id": "sberhealth",
+     "product": "СберЗдоровье",
+     "theme": "Работа медсоветников и менеджеров",
+     "people": 4
+    },
+    {
+     "id": "brokerage",
+     "product": "Брокеридж",
+     "theme": "Работа техподдержки",
+     "people": 3
+    }
+   ]
+  },
+  {
+   "title": "Навязывание дополнительных услуг",
+   "products": 4,
+   "people": 30,
+   "items": [
+    {
+     "id": "mortgage",
+     "product": "Ипотека",
+     "theme": "Навязывание дополнительных услуг",
+     "people": 5
+    },
+    {
+     "id": "debitcards",
+     "product": "Дебетовые карты",
+     "theme": "Навязывание дополнительных продуктов",
+     "people": 6
+    },
+    {
+     "id": "creditcards",
+     "product": "Кредитные карты",
+     "theme": "Навязывание кредитной карты",
+     "people": 11
+    },
+    {
+     "id": "credit",
+     "product": "Потреб кредитование",
+     "theme": "Навязывание страховки и карты",
+     "people": 8
+    }
+   ]
+  },
+  {
+   "title": "Процентная ставка и переплата",
+   "products": 3,
+   "people": 66,
+   "items": [
+    {
+     "id": "mortgage",
+     "product": "Ипотека",
+     "theme": "Повышение льготной ставки",
+     "people": 30
+    },
+    {
+     "id": "creditcards",
+     "product": "Кредитные карты",
+     "theme": "Проценты, комиссии и льготный период",
+     "people": 23
+    },
+    {
+     "id": "credit",
+     "product": "Потреб кредитование",
+     "theme": "Процентная ставка и переплата",
+     "people": 13
+    }
+   ]
+  },
+  {
+   "title": "Начисление бонусов и кэшбэка",
+   "products": 3,
+   "people": 37,
+   "items": [
+    {
+     "id": "debitcards",
+     "product": "Дебетовые карты",
+     "theme": "Начисление бонусов и кэшбэка по акциям",
+     "people": 21
+    },
+    {
+     "id": "creditcards",
+     "product": "Кредитные карты",
+     "theme": "Бонусы и кешбэк по акциям",
+     "people": 13
+    },
+    {
+     "id": "sberprime",
+     "product": "СберПрайм",
+     "theme": "Ограничения траты бонусов",
+     "people": 3
+    }
+   ]
+  },
+  {
+   "title": "Платные подписки СберПрайм",
+   "products": 3,
+   "people": 27,
+   "items": [
+    {
+     "id": "deposits",
+     "product": "Вклады и накопительные счета",
+     "theme": "Платные подписки и страховки",
+     "people": 15
+    },
+    {
+     "id": "sberprime",
+     "product": "СберПрайм",
+     "theme": "Подключение без согласия клиента",
+     "people": 4
+    },
+    {
+     "id": "debitcards",
+     "product": "Дебетовые карты",
+     "theme": "Подписки СберПрайм и Премиум",
+     "people": 8
+    }
+   ]
+  },
+  {
+   "title": "Сравнение с конкурентами",
+   "products": 3,
+   "people": 11,
+   "items": [
+    {
+     "id": "okko",
+     "product": "ОККО",
+     "theme": "Сравнение с конкурентами",
+     "people": 3
+    },
+    {
+     "id": "brokerage",
+     "product": "Брокеридж",
+     "theme": "Сравнение с конкурентами",
+     "people": 3
+    },
+    {
+     "id": "salute",
+     "product": "ИИ-помощник на умных устройствах",
+     "theme": "Сравнение с конкурентами",
+     "people": 5
+    }
+   ]
+  },
+  {
+   "title": "Блокировка счетов и карт",
+   "products": 2,
+   "people": 49,
+   "items": [
+    {
+     "id": "deposits",
+     "product": "Вклады и накопительные счета",
+     "theme": "Блокировка счетов и операций",
+     "people": 35
+    },
+    {
+     "id": "debitcards",
+     "product": "Дебетовые карты",
+     "theme": "Блокировка карт и счетов",
+     "people": 14
+    }
+   ]
+  },
+  {
+   "title": "Сроки рассмотрения обращений",
+   "products": 2,
+   "people": 39,
+   "items": [
+    {
+     "id": "deposits",
+     "product": "Вклады и накопительные счета",
+     "theme": "Сроки рассмотрения обращений",
+     "people": 18
+    },
+    {
+     "id": "mortgage",
+     "product": "Ипотека",
+     "theme": "Сроки рассмотрения обращений",
+     "people": 21
+    }
+   ]
+  },
+  {
+   "title": "Кредитные каникулы",
+   "products": 2,
+   "people": 18,
+   "items": [
+    {
+     "id": "creditcards",
+     "product": "Кредитные карты",
+     "theme": "Кредитные каникулы и урегулирование долга",
+     "people": 7
+    },
+    {
+     "id": "credit",
+     "product": "Потреб кредитование",
+     "theme": "Кредитные каникулы и перенос платежа",
+     "people": 11
+    }
+   ]
+  },
+  {
+   "title": "Выдача наличных",
+   "products": 2,
+   "people": 18,
+   "items": [
+    {
+     "id": "deposits",
+     "product": "Вклады и накопительные счета",
+     "theme": "Выдача наличных в отделении",
+     "people": 15
+    },
+    {
+     "id": "sberpay",
+     "product": "SberPay",
+     "theme": "Снятие наличных в банкоматах",
+     "people": 3
+    }
+   ]
+  },
+  {
+   "title": "Закрытие счетов и карт",
+   "products": 2,
+   "people": 17,
+   "items": [
+    {
+     "id": "debitcards",
+     "product": "Дебетовые карты",
+     "theme": "Закрытие счетов и карт",
+     "people": 5
+    },
+    {
+     "id": "creditcards",
+     "product": "Кредитные карты",
+     "theme": "Закрытие кредитной карты",
+     "people": 12
+    }
+   ]
+  },
+  {
+   "title": "Вывод денег",
+   "products": 2,
+   "people": 9,
+   "items": [
+    {
+     "id": "brokerage",
+     "product": "Брокеридж",
+     "theme": "Вывод и пополнение средств",
+     "people": 4
+    },
+    {
+     "id": "invest",
+     "product": "Инвестиции",
+     "theme": "Сроки вывода денег",
+     "people": 5
+    }
+   ]
+  },
+  {
+   "title": "Реклама и приватность",
+   "products": 2,
+   "people": 7,
+   "items": [
+    {
+     "id": "okko",
+     "product": "ОККО",
+     "theme": "Реклама при просмотре",
+     "people": 4
+    },
+    {
+     "id": "salutetv",
+     "product": "Salute TV и TV приставка",
+     "theme": "Приватность и реклама",
+     "people": 3
+    }
+   ]
+  }
+ ],
+ "rejected": []
+}

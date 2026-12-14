@@ -8,7 +8,7 @@ import { ZONE_R, layoutZones, moodOf, sizeOfPeople, zoneCounts, zoneItems } from
 
 const C = { x: 500, y: 320 };
 const dir = new URL('../app/demo/radar/', import.meta.url);
-const examples = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'index.json').map((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')));
+const examples = readdirSync(dir).filter((f) => f.endsWith('.json') && f !== 'index.json' && f !== 'portfolio.json').map((f) => JSON.parse(readFileSync(new URL(f, dir), 'utf8')));
 
 test('Кольцо темы: в видении — подтверждённое и непроверенное, спорное — «надо поменять»', () => {
   assert.deepEqual(['confirmed', 'nodata', 'question', 'diverges'].map(zoneOf), ['in', 'in', 'change', 'change']);

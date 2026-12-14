@@ -11,6 +11,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BEYOND_NOTE, KINDS, STATUSES, attachChecks, attachHypotheses, attachOutside, attachThemeCompetitors, attachThemeTone, attachTargetVision, attachThemeHypotheses, beyondNote, buildExample, premiseStatus, recommend, wordsBeyondVision } from '../app/js/premises.js';
 import { zoneCounts } from '../app/js/zones.js';
+import { portfolio } from '../app/js/portfolio.js';
 import { authorKey, normText } from '../app/js/text.js';
 
 // Сохранённый разбор хранит число людей, посчитанное при разборе. Раньше подписи вместо имени
@@ -75,6 +76,7 @@ function withExtras(ex, read, set) {
 }
 
 const index = [];
+const themesNow = [];
 for (const s of SETS) {
   const dir = join(root, 'data', 'examples', s.id);
   const read = (name, fallback) => (existsSync(join(dir, name)) ? JSON.parse(readFileSync(join(dir, name), 'utf8')) : fallback);
@@ -94,6 +96,7 @@ for (const s of SETS) {
     const ready = withExtras(attachThemeHypotheses(attachHypotheses(current, read('hypotheses.json', [])), read('theme_hypotheses.json', [])), read, s);
     writeFileSync(join(out, `${s.id}.json`), JSON.stringify(published(ready)));
     index.push({ id: run.id, title: run.title, premises: run.summary.premises, mentions: run.summary.mentions, competitors: run.summary.competitors, counts, zones: zoneCounts(ready) });
+    themesNow.push(...ready.outside.map((t) => ({ id: run.id, product: run.title, theme: t.title, people: t.people })));
     const k = counts;
     console.log(`${s.id}: сохранённый разбор; предпосылок ${run.summary.premises} (подтв. ${k.confirmed}, вопрос ${k.question}, расх. ${k.diverges}, нет данных ${k.nodata}); упоминаний ${run.summary.mentions}, отметок ${run.summary.marks}, конкурентов ${run.summary.competitors}`);
     console.log(`   гипотез с проверенной опорой: ${ready.hypotheses.length}; тем вне видения: ${ready.outside.length}`);
@@ -116,9 +119,17 @@ for (const s of SETS) {
   const ex = withExtras(attachThemeHypotheses(attachOutside(attachHypotheses(built, read('hypotheses.json', [])), read('outside.json', []), read('mentions.json', [])), read('theme_hypotheses.json', [])), read, s);
   writeFileSync(join(out, `${s.id}.json`), JSON.stringify(published(ex)));
   index.push({ id: ex.id, title: ex.title, premises: ex.summary.premises, mentions: ex.summary.mentions, competitors: ex.summary.competitors, counts: ex.summary.counts, zones: zoneCounts(ex) });
+  themesNow.push(...ex.outside.map((t) => ({ id: ex.id, product: ex.title, theme: t.title, people: t.people })));
   const c = ex.summary.counts;
   console.log(`${s.id}: предпосылок ${ex.summary.premises} (подтв. ${c.confirmed}, вопрос ${c.question}, расх. ${c.diverges}, нет данных ${c.nodata}); упоминаний ${ex.summary.mentions}, отметок ${ex.summary.marks}, конкурентов ${ex.summary.competitors}`);
   console.log(`   гипотез с проверенной опорой: ${ex.hypotheses.length}; тем вне видения: ${ex.outside.length}${ex.outside.length ? ` (${ex.outside.map((t) => `${t.title} — ${t.people}`).join('; ')})` : ''}`);
   for (const p of ex.problems) console.log(`   ! ${p}`);
 }
 writeFileSync(join(out, 'index.json'), JSON.stringify(index, null, 1) + '\n');
+
+// Сводка по всем разборам для главной: расстояние видения от клиентов и общие темы вне видения.
+// Группы тем — ответ модели из data/common_themes.json (tools/make_common_themes.mjs); здесь остаются проверенные.
+const commonFile = join(root, 'data', 'common_themes.json');
+const summary = portfolio(index, themesNow, existsSync(commonFile) ? JSON.parse(readFileSync(commonFile, 'utf8')) : null);
+writeFileSync(join(out, 'portfolio.json'), JSON.stringify(summary, null, 1) + '\n');
+console.log(`сводка: продуктов ${summary.products.length}; общих тем ${summary.common.length}${summary.rejected.length ? `; отброшено групп ${summary.rejected.length}: ${summary.rejected.join(', ')}` : ''}`);
