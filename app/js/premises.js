@@ -80,9 +80,11 @@ const SMALL_WORDS = new Set(['или', 'либо', 'его', 'ее', 'их', 'д
 // Приставка должна совпадать: «пройти» и «прошедший» — одно, «пройти» и «доход» — разное.
 const GO_PREFIXES = ['пере', 'при', 'про', 'вы', 'до', 'за', 'на', 'по', 'у'];
 const TAKE_PREFIXES = ['вы', 'на', 'от', 'под', 'при', 'за', 'у'];
+const WRITE_PREFIXES = ['', 'пере', 'под', 'при', 'про', 'рас', 'вы', 'до', 'за', 'на', 'от', 'в', 'о', 'с'];
 const ALTERNATIONS = [
   ...GO_PREFIXES.map((x) => [`${x}йти`, `${x}йд`, `${x}шедш`, `${x}шел`, `${x}шл`, `${x}ход`, `${x}хожд`]),
   ...TAKE_PREFIXES.map((x) => [`${x}бра`, `${x}бер`, `${x}бир`, `${x}бор`]),
+  ...WRITE_PREFIXES.map((x) => [`${x}писа`, `${x}пиш`]),
   ['замен', 'замещ', 'замест'], ['сниз', 'сниж'], ['предлож', 'предлаг'], ['защит', 'защищ'], ['повыс', 'повыш'], ['сократ', 'сокращ'], ['освобо', 'освобожд'],
 ];
 const rootGroup = (w) => ALTERNATIONS.findIndex((g) => g.some((x) => w.startsWith(x)));
@@ -90,6 +92,9 @@ const wordsOf = (s) => normText(s).toLowerCase().replace(/ё/g, 'е').match(/[a-
 const commonStart = (a, b) => { let n = 0; while (n < a.length && n < b.length && a[n] === b[n]) n++; return n; };
 // Без приставки: «посмотреть» и «смотреть», «оплаты» и «платить» — одно слово.
 const bare = (w) => { const p = VERB_PREFIXES.find((x) => w.startsWith(x) && w.length - x.length >= 5); return p ? w.slice(p.length) : w; };
+// Глаголы на «-овать / -евать»: в настоящем времени основа на «-у / -ю» («рисовать» — «рисует», «использовать» — «использует»).
+// Только глагольные формы («-овать», «-овал», «-овавший», «-ованный», «-ование»): прилагательное «рисовая» с «рисует» не склеивается.
+const presentStem = (w) => w.replace(/^([а-я]{2,}?)(ова|ева)(?=ть|л|вш|нн|ни|в$)/, (m, stem, suffix) => stem + (suffix === 'ова' ? 'у' : 'ю'));
 // strict — только формы одного слова («вклада» и «вклады»), без однокоренных: для названий тем,
 // где «наличных» не должно совпасть с «наличии» из видения.
 function sameWord(a, b, strict = false) {
@@ -100,6 +105,8 @@ function sameWord(a, b, strict = false) {
   if (n >= 5 || n >= Math.max(3, Math.min(a.length, b.length) - 2)) return true;
   const g = rootGroup(a);
   if (g >= 0 && g === rootGroup(b)) return true;
+  const [pa, pb] = [presentStem(a), presentStem(b)];
+  if ((pa !== a || pb !== b) && commonStart(pa, pb) >= Math.max(4, Math.min(pa.length, pb.length) - 2)) return true;
   return [[bare(a), b], [a, bare(b)], [bare(a), bare(b)]].some(([x, y]) => (x !== a || y !== b) && commonStart(x, y) >= 4);
 }
 export function wordsBeyondVision(text, vision, title = '', { strict = false } = {}) {
