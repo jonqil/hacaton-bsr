@@ -16,8 +16,6 @@ import {
 } from './shared.js';
 
 const app = document.getElementById('app');
-const barTitle = document.getElementById('bar-title');
-const barActs = document.getElementById('bar-acts');
 const fx = document.getElementById('fx');
 const sheet = document.getElementById('sheet');
 
@@ -446,8 +444,6 @@ function setupScene(ex, { blipsOn }) {
     $('vision').querySelectorAll('mark.anchor').forEach((m) => m.classList.add('on'));
     tally('premises', ex.premises.length);
   }
-  barTitle.textContent = ex.title;
-  barActs.innerHTML = '';
 }
 
 // Итоговое состояние без движения: используется после сборки, при пропуске и при «меньше движения».
@@ -490,11 +486,6 @@ function settle(ex) {
   $('ticker').textContent = '';
   $('headline').innerHTML = headline(ex);
   tweenViewBox(VB_TIGHT);
-  barTitle.textContent = ex.title;
-  barActs.innerHTML = `
-    <button data-act="sources">Источники</button>
-    <button data-act="replay" title="Показать сборку ещё раз" aria-label="Показать сборку ещё раз">↻</button>
-    <button class="primary" data-act="home">Новый разбор</button>`;
   if (state.sel && premise(state.sel)) select(state.sel, { scroll: false }); else showOverview();
 }
 
@@ -707,9 +698,7 @@ function setupZones(ex, { blipsOn }) {
     $('vision').querySelectorAll('mark.anchor').forEach((m) => m.classList.add('on'));
     tally('premises', ex.premises.length);
   }
-  barTitle.textContent = '';
   $('headline').innerHTML = `${esc(ex.title)}${ex.meta.subtitle ? `<small>${esc(ex.meta.subtitle)}</small>` : ''}`;
-  barActs.innerHTML = '';
 }
 
 function zonesHeadline(ex) {
@@ -749,8 +738,6 @@ function settleZones(ex) {
   $('headline').innerHTML = `${esc(ex.title)}${ex.meta.subtitle ? `<small>${esc(ex.meta.subtitle)}</small>` : ''}`;
   $('scene').setAttribute('aria-label', 'Радар: темы вокруг видения');
   tweenViewBox(VB_ZONES);
-  barTitle.textContent = '';
-  barActs.innerHTML = '';
   if (state.sel && premise(state.sel)) select(state.sel, { scroll: false }); else showOverview();
 }
 
@@ -1151,8 +1138,6 @@ function setupLive() {
   // карточка той же высоты, что и после разбора.
   $('ticker').insertAdjacentHTML('beforebegin', '<button type="button" class="live-stop" data-act="cancel">Остановить</button>');
   $('ticker').textContent = 'читаю видение';
-  barTitle.textContent = '';
-  barActs.innerHTML = '';
 }
 
 // Заготовка разбора, пока он идёт: утверждения видения без данных — все в центре радара.
@@ -1543,8 +1528,6 @@ function goHome() {
   state.ex = null;
   state.job = null;
   fx.innerHTML = '';
-  barTitle.textContent = '';
-  barActs.innerHTML = '';
   app.innerHTML = viewStart();
   window.scrollTo(0, 0);
 }

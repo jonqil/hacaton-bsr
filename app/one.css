@@ -38,14 +38,9 @@ a { color: inherit; text-underline-offset: 3px; }
 mark { background: var(--lime-wash); color: inherit; padding: 1px 3px; border-radius: 4px; }
 
 /* Верхняя полоса */
-.bar { position: relative; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 16px; }
-.brand { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; font-size: 16px; letter-spacing: -0.03em; white-space: nowrap; }
-.bar-title { position: absolute; left: 50%; transform: translateX(-50%); max-width: 40%; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.bar-acts { margin-left: auto; display: flex; gap: 6px; }
-.bar-acts button, .sheet-foot button { height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--ink); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background 0.2s; }
-.bar-acts button:hover { background: var(--line-soft); }
+.sheet-foot button { height: 36px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--ink); font-size: 14px; font-weight: 500; white-space: nowrap; transition: background 0.2s; }
 button.primary { background: var(--ink); color: var(--panel); }
-.bar-acts button.primary:hover, .sheet-foot button.primary:hover { background: #2e2b26; }
+.sheet-foot button.primary:hover { background: #2e2b26; }
 
 /* Начало: одно поле и готовые разборы */
 .start { margin: auto; width: min(720px, 100%); display: grid; gap: 20px; padding: 24px 0 40px; }
@@ -192,9 +187,6 @@ mark.anchor.sel, mark.anchor.hot { box-shadow: 0 0 0 1.5px var(--ink); }
 .tally { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 16px; font-size: 12px; line-height: 20px; color: var(--fine); }
 .tally li { display: inline-flex; align-items: baseline; gap: 5px; }
 .tally b { font-size: 15px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
-.skip { position: absolute; right: 16px; bottom: 12px; height: 30px; padding: 0 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--stage); font-size: 13px; }
-.skip:hover { border-color: var(--ink); }
-.ready .skip, .waiting .skip { display: none; }
 
 /* Частицы сборки: цитаты и точки предпосылок в полёте */
 .fx { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; }
@@ -350,7 +342,6 @@ details > summary::-webkit-details-marker { display: none; }
 .theme > summary:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .theme[open] > summary { border-bottom: 1px solid var(--ink); }
 .theme .ev:first-child { border-top: 0; }
-.bar-acts button b { margin-left: 4px; font-weight: 700; }
 .how > summary { font-size: 14px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
 .how p { margin-top: 8px; font-size: 13px; line-height: 19px; color: var(--body); }
 .sheet-foot { padding: 12px 22px 18px; border-top: 1px solid var(--line); }
@@ -360,10 +351,6 @@ details > summary::-webkit-details-marker { display: none; }
 @media (max-width: 1000px) {
   body { height: auto; min-height: 100vh; overflow: auto; }
   main { overflow: visible; }
-  .bar { flex-wrap: wrap; }
-  .bar-title { position: static; transform: none; max-width: none; margin-left: auto; }
-  .bar-acts { flex: 1 1 100%; flex-wrap: wrap; margin-left: 0; }
-  .bar-acts:empty { display: none; }
   .desk, .desk.building { grid-template-columns: 1fr; }
   .vision-text { max-height: none; overflow: visible; }
   .premises { overflow: visible; }
@@ -376,7 +363,6 @@ details > summary::-webkit-details-marker { display: none; }
 }
 @media (max-width: 520px) {
   .examples { grid-template-columns: 1fr; }
-  .bar-acts button { padding: 0 9px; font-size: 13px; }
   .engine { margin-left: 0; }
   .go { margin-left: auto; }
 }
@@ -385,7 +371,7 @@ details > summary::-webkit-details-marker { display: none; }
   .beam { display: none; }
 }
 @media print {
-  .bar-acts, .skip, .fx { display: none; }
+  .fx { display: none; }
   body { height: auto; overflow: visible; }
 }
 
@@ -427,7 +413,6 @@ details > summary::-webkit-details-marker { display: none; }
 .built-acts { display: flex; gap: 16px; }
 .built-acts .more { margin-top: 0; }
 /* В новом радаре верхней полосы нет: «Новый разбор» — в левой колонке, «↻» — рядом с «?» над радаром. */
-body:has(.desk.zones) .bar { display: none; }
 body:has(.desk.zones) main { padding-top: 12px; }
 .back { justify-self: start; align-self: start; margin-bottom: 4px; padding: 5px 11px; border-radius: 10px; border: 1px solid var(--ink); font-size: 13px; font-weight: 500; }
 .back:hover { background: var(--line-soft); }
@@ -558,7 +543,6 @@ body:has(.desk.zones) main { padding-top: 12px; }
 .zones.ready .progress, .zones.building .zlegend { display: none; }
 .zones .scene { grid-template-rows: minmax(0, 1fr) auto auto; }
 /* На главной верхней полосы с названием нет. */
-body:has(.start) .bar { display: none; }
 body:has(.start) main { padding-top: 40px; }
 /* Плитки примеров одной высоты — по плитке с названием в две строки; полоска прижата к низу. */
 .examples { grid-auto-rows: 1fr; }
