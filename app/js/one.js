@@ -635,7 +635,7 @@ function zonesLayer() {
 
 // С какими конкурентами и источниками отзывов связана тема: для подсветки при наведении.
 // Название площадки для показа: без адреса в скобках; известные адреса — по-русски.
-const SRC_NAMES = { 'banki.ru': 'Банки.ру', 'otzovik.com': 'Отзовик', 'irecommend.ru': 'IRecommend', 'sravni.ru': 'Сравни.ру', 'bankiros.ru': 'Банкирос' };
+const SRC_NAMES = { 'banki.ru': 'Банки.ру', 'otzovik.com': 'Отзовик', 'otzovik': 'Отзовик', 'irecommend.ru': 'IRecommend', 'irecommend': 'IRecommend', 'sravni.ru': 'Сравни.ру', 'сравни': 'Сравни.ру', 'bankiros.ru': 'Банкирос', 'habr': 'Хабр', 'rustore.ru': 'RuStore', 'brobank': 'Brobank.ru' };
 const srcName = (name) => { const n = String(name).replace(/\s*\([^)]*\)\s*$/, '').trim(); return SRC_NAMES[n.toLowerCase()] ?? n; };
 function linksOf(ex, it) {
   const src = it.kind === 'premise' ? premise(it.id) : themesOf(ex)[Number(it.id)];
